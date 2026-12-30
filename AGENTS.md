@@ -57,4 +57,4 @@ Python 3.11（uv 管理）、FastMCP（自建 MCP server `power-mcp`）、Qdrant
 - `app/web.py`：網頁 Demo 入口（FastAPI + uvicorn；/ 問答頁、/dashboard 儀表板、/api/stats 儀表板數字）；`app/stats.py`：儀表板統計（每日紀錄、執行日誌、評估結果、服務健康）
 - `docs/TESTING.md`：S1–S6 測試指南；`docs/SETUP.md`：下載後操作指南（解壓 → 裝 uv → 跑起來 → 網頁 → 每一項 → 推上 GitHub）；`scripts/check_all.sh`：一鍵跑完本機跑得動的檢查
 - `pyproject.toml`、`uv.lock`、`.python-version`：套件與 Python 版本（uv 管理；都進版控）
-- `docs/REQUIREMENTS.md`：已確認的需求（不要改動）；`docs/EVAL.md`、`docs/GOVERNANCE.md`、`docs/AI_USAGE.md`、`docs/SCORING.md`
+- `docs/REQUIREMENTS.md`：已確認的需求（不要改動）；`docs/EVAL.md`、`docs/GOVERNANCE.md`、`docs/AI_USAGE.md`、`docs/SCORING.md`；`docs/architecture.svg`：README 架構圖（`scripts/make_architecture_svg.py` 產生，文字置中定位、不靠字元格對齊）
