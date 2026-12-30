@@ -16,8 +16,7 @@ from db.mongo import get_all_daily, get_client
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DAILY_JSON = REPO_ROOT / "mcp_server" / "data" / "power_daily.json"
-EVAL_RESULTS = [REPO_ROOT / "eval" / "results" / "attribution_baseline.json",
-                REPO_ROOT / "eval" / "results" / "baseline.json"]
+EVAL_RESULTS = [REPO_ROOT / "eval" / "results" / "baseline.json"]
 QDRANT_URL = os.environ.get("QDRANT_URL", "http://localhost:6333")
 
 LAMP_ORDER = ["綠燈", "黃燈", "橘燈", "紅燈", "黑燈"]

@@ -31,7 +31,7 @@ SYSTEM = """你是在台電供電變化歸因助手裡工作的 agent，工作�
 @dataclass
 class Limits:
     max_steps: int = 8       # 最多呼叫幾次模型（走幾步）
-    max_cost: float = 0.10   # 美元上限（stub 模式沒有 LLM 花費，以 0 計）
+    max_cost: float = 0.10   # 美元上限（確定性路由沒有 LLM 花費，以 0 計）
     max_chars: int = 6000    # 工具結果最多回給模型幾個字（7 日趨勢約 2,300 字）
 
 
@@ -73,7 +73,7 @@ class Harness:
         if self.state_path:
             self.state_path.parent.mkdir(parents=True, exist_ok=True)
         self.answer = ""      # 最終答案（done / needs_human / max_steps 時才有）
-        self.cost = 0.0       # 目前花費（stub 模式沒有 LLM 花費，以 0 計）
+        self.cost = 0.0       # 目前花費（確定性路由沒有 LLM 花費，以 0 計）
         self.tokens = 0
         self._observations: list = []  # 跑過的工具紀錄：(工具名稱, 結果文字)
         self._draft = ""      # 規劃者交來的草稿答案，等 Harness 檢查

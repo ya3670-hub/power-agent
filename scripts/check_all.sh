@@ -40,14 +40,14 @@ run "ruff check" \
   "uv run ruff check ."
 
 # 3. 測試
-run "pytest（172 題）" \
+run "pytest（175 題）" \
   "QDRANT_URL=$QDRANT_URL $PY -m pytest -q"
 
 # 4. 評估（20 題，確定性基線 20/20 門檻；只防退化，Step 6a 修好 A8–A12 與 A19 後調到 20/20）
 run "eval（20 題，基線 20/20）" \
   "QDRANT_URL=$QDRANT_URL $PY eval/run_eval.py --output eval/results/check-all.json --min-accuracy 1.00"
 
-# 5. 重建索引並檢查 chunk 數（語料 10 篇：Step 8 刪了供需報告與每日摘要後為 15）
+# 5. 重建索引並檢查 chunk 數（語料 10 篇，共 15 個 chunk）
 run "ingest 後 chunk 數 = 15" \
   "QDRANT_URL=$QDRANT_URL $PY rag/ingest.py && QDRANT_URL=$QDRANT_URL $PY -c \"from rag.store import count; raise SystemExit(0 if count() == 15 else 1)\""
 
@@ -64,8 +64,8 @@ run "文件存在（README、AGENTS、docs、compose、Dockerfile、CI）" \
 
 echo "----"
 echo "結果：PASS ${PASS}，FAIL ${FAIL}，SKIP ${SKIP}"
-echo "要人工做的事："
-echo "1. S3 自我改進：接上 LLM 後，照 docs/EVAL.md 的 S3 程序跑（記錄失敗案例 → 改 Skill → 同一份評估集重跑 → 前後對照表）。"
-echo "2. S6 網頁版 Demo 截圖：跑 uv run uvicorn app.web:app --host 127.0.0.1 --port 8080 開 http://127.0.0.1:8080，問 Demo 題、截圖存 docs/evidence/demo-screenshot.png。"
-echo "3. CI 上線檢查：推上 GitHub 後看 Actions 綠燈，截圖存 docs/evidence/ci-green.png。"
+echo "改動後要重驗的事："
+echo "1. 改了 Skill 或評估集：照 docs/EVAL.md 的 S3 程序重跑（記錄失敗案例 → 改 Skill → 同一份評估集重跑 → 前後對照表）。"
+echo "2. 改了網頁：重開 http://127.0.0.1:8080 問 Demo 題，截圖更新 docs/evidence/demo-screenshot.png（儀表板同理）。"
+echo "3. 推上 GitHub 後：確認 Actions 仍是綠燈。"
 [ "$FAIL" -eq 0 ] || exit 1

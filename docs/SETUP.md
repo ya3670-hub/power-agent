@@ -82,7 +82,7 @@ Docker：`docker compose up` 後開 <http://localhost:8080>，儀表板是 <http
 |---|---|---|
 | S1 Agent 與工具 | `uv run python -m app.main "2025-09-18 備轉為什麼這麼低？"` | 5 步、done、verify PASS，答案含 2025-09-18 日尖峰 6.11% 黃燈、具名原因 290 萬瓩、三段式結構 |
 | S2 RAG 與評估 | `uv run python eval/run_eval.py` | 20/20（Qdrant 路徑確定性基線，紅隊 3/3，見 `docs/EVAL.md`） |
-| S3 自我改進 | 先填好 `.env`（LLM 金鑰、端點、模型名稱），再跑 `uv run python eval/run_eval.py --output eval/results/llm_baseline.json`，改 Skill 前先 `uv run python eval/improve.py --snapshot v1` 快照（存成 `docs/evidence/power_guidance_v1.md`；舊的 v1 已刪除，跑了會重新產生），跑 `uv run python eval/improve.py eval/results/llm_baseline.json` 產生 `eval/candidates.md`，人審核後把通過的規則搬進 `agent/skills/power_guidance.md`，`--snapshot v2` 後同一份評估集再跑 `uv run python eval/run_eval.py --output eval/results/improved.json`，前後對照表填進 `docs/EVAL.md` | 接線已完成，填好金鑰就能跑；確定性基線已是 20/20，S3 要等接上 LLM 後跑 |
+| S3 自我改進 | 先填好 `.env`（LLM 金鑰、端點、模型名稱），再跑 `uv run python eval/run_eval.py --output eval/results/llm_baseline.json`，改 Skill 前先 `uv run python eval/improve.py --snapshot v1` 快照（存成 `docs/evidence/power_guidance_v1.md`），跑 `uv run python eval/improve.py eval/results/llm_baseline.json` 產生 `eval/candidates.md`，人審核後把通過的規則搬進 `agent/skills/power_guidance.md`，`--snapshot v2` 後同一份評估集再跑 `uv run python eval/run_eval.py --output eval/results/improved.json`，前後對照表填進 `docs/EVAL.md` | S3 已跑完：13/20 → 18/20（見 `docs/EVAL.md`） |
 | S4 容器化與 CI | `docker compose up --build`；`bash scripts/check_all.sh` | app 印出答案、各服務 healthy；check_all 印 PASS 7、FAIL 0（docker compose config 在沒 Docker 的機器上顯示 SKIP） |
 | S5 文件 | 打開 `README.md`、`docs/GOVERNANCE.md`、`docs/AI_USAGE.md`、`docs/SCORING.md` | 文件齊全 |
 | S6 發表 | 開網頁問 Demo 題（第 6 節），截圖存 `docs/evidence/demo-screenshot.png`；儀表板截圖存 `docs/evidence/dashboard-screenshot.png` | 頁面顯示答案、5 步、驗證 PASS、執行軌跡 |

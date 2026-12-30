@@ -76,7 +76,7 @@ LLM 已經接線（`agent/router.py`，OpenAI 相容端點）。步驟：
 uv run python eval/run_eval.py --output eval/results/llm_baseline.json
 ```
 
-3. 改 Skill 前先快照現況：`uv run python eval/improve.py --snapshot v1`（存成 `docs/evidence/power_guidance_v1.md`）。注意：`--snapshot` 寫成的檔名就是 `power_guidance_<標籤>.md`，檔名已存在時程式會報錯、不覆寫；舊的 v1 快照檔已刪除，所以 `--snapshot v1` 會重新產生一份新的 v1。
+3. 改 Skill 前先快照現況：`uv run python eval/improve.py --snapshot v1`（存成 `docs/evidence/power_guidance_v1.md`）。注意：`--snapshot` 寫成的檔名就是 `power_guidance_<標籤>.md`，檔名已存在時程式會報錯、不覆寫。
 4. 跑改進，產生候選規則：`uv run python eval/improve.py eval/results/llm_baseline.json`，候選規則寫進 `eval/candidates.md`（狀態：待審核）。
 5. 人審核 `eval/candidates.md`，把通過的規則搬進 `agent/skills/power_guidance.md`（這一步一定要由人做，程式絕不改 Skill）。
 6. 改完 Skill 再快照：`uv run python eval/improve.py --snapshot v2`（存成 `docs/evidence/power_guidance_v2.md`）。
@@ -139,4 +139,4 @@ QDRANT_URL=http://localhost:6333 uv run uvicorn app.web:app --host 127.0.0.1 --p
 
 ### 花費上限在 LLM 模式下不會觸發
 
-`Limits.max_cost`（$0.10）只在迴圈收到 token 用量回報時才會累加 cost；目前 `llm_think()` 沒有把用量回報給迴圈，cost 恆為 $0.00，所以上限在 LLM 模式下永遠不會觸發。stub 模式本來就沒有 LLM 花費，上限同樣沒有作用。
+`Limits.max_cost`（$0.10）只在迴圈收到 token 用量回報時才會累加 cost；目前 `llm_think()` 沒有把用量回報給迴圈，cost 恆為 $0.00，所以上限在 LLM 模式下永遠不會觸發。確定性路由（沒設金鑰）本來就沒有 LLM 花費，上限同樣沒有作用。

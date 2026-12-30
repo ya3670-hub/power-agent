@@ -9,7 +9,7 @@
 - **S5 文件（4 分）**：README、`docs/GOVERNANCE.md`、`docs/AI_USAGE.md`、`AGENTS.md`、`docs/REQUIREMENTS.md`，附架構圖（README）
 - **S6 發表（10 分）**：網頁 Demo，預設題「2025-09-18 備轉為什麼這麼低？」（5 步、三段式歸因回答）。證據：`docs/evidence/demo-screenshot.png`、`docs/evidence/dashboard-screenshot.png`（2026-12-30 在本機截圖）
 - **加分 Multi-Agent（+2）**：已實作，輕量手寫版（不用 Deep Agents / LangGraph）：`agent/orchestrator.py` 按任務分派給 `agent/workers/` 三個 Worker（data 用共用迴圈跑歸因四件套、回傳數字層：當天數字＋對前一天與上週同一天的變化＋供需分攤；analysis 從工具結果做拆解：機組變動排名＋停機排程＋覆蓋限制；report 用共用組裝寫三段式答案＋按審查清單檢查來源，第一行 PASS/FAIL），各自載入 `agent/skills/` 的 Skill（`data_lookup`、`attribution_analysis`、`report_review`，共用 `power_guidance` 15 條歸因規則），共用 S1 迴圈的工具、路由、組裝與驗證。證據：`tests/test_multi_agent.py`（2025-09-18 端到端：trace 依序經過 data → analysis → report，審查 PASS；另驗三題 Demo 題 2025-09-18／2025-08-17／2025-05-04 審查皆 PASS）、Demo trace 顯示三個 Worker 分工
-- **加分 狀態持久化（+2）**：已實作：每步原子寫入 `state/agent.json`（`agent/state.py`）、CLI `--resume` 從存檔繼續（`app/main.py`，無狀態檔時說明原因、不重跑；已完成時不再重跑）、`--max-steps` 續跑時可調高。證據：`tests/test_state.py` 續跑測試、`docs/evidence/resume-run.md`（該檔記錄的是舊範圍 Demo 題的一次續跑，續跑機制本身不變）
+- **加分 狀態持久化（+2）**：已實作：每步原子寫入 `state/agent.json`（`agent/state.py`）、CLI `--resume` 從存檔繼續（`app/main.py`，無狀態檔時說明原因、不重跑；已完成時不再重跑）、`--max-steps` 續跑時可調高。證據：`tests/test_state.py` 續跑測試
 - **加分 K8s / 監測 / 安全**：一人作業先不做；監測儀表板視時間決定
 
 評分只看 v1.0 tag。

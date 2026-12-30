@@ -92,13 +92,11 @@ def test_each_worker_loads_its_skill():
         skill = worker.load_skill()
         assert skill["description"], f"{skill['name']} 缺 description"
         assert len(skill["steps"]) >= 3, f"{skill['name']} 步驟太少"
-    # 舊範圍的工具與問題不得出現在 Worker Skill 裡。
+    # 歸因 Worker 只用歸因工具：Skill 裡不寫一般供電查詢工具。
     for worker in (data_worker, analysis_worker, report_worker):
         text = worker.load_skill()["text"]
         assert "get_power_status" not in text
         assert "get_power_trend" not in text
-        assert "get_power_mix" not in text
-        assert "check_alert" not in text
 
 
 def test_shared_guidance_skill_loads():

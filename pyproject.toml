@@ -17,7 +17,7 @@ dependencies = [
 
 # RAG 用的多語 embedding（CPU 版 torch + sentence-transformers）：
 # 體積大、依平台而異，不放主依賴；本機完整 RAG 用 `uv sync --extra rag` 裝。
-# Docker 與 CI 不裝（沒裝時 RAG 拋錯、改走備援語料，評估仍為 10/10）。
+# Docker 與 CI 不裝（沒裝時 RAG 拋錯、改走備援語料，評估為 14/20 備援路徑）。
 [project.optional-dependencies]
 rag = [
     "torch",

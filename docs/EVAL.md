@@ -5,7 +5,7 @@
 一個評估有五個部分：題目、執行方式、評分方式、指標、基準。
 
 - **資料集**：`eval/eval_set.json` v2.0（2026-12-29 查證），20 題歸因案例，全部是「某一天備轉容量率為什麼這麼低／掉了這麼多」的形式。類別：故障 7 題（A1–A7，含 2025-09 事件群與 2025-05 事故群）、計畫性停機 6 題（A8–A13）、部分可解釋／只做供需拆解 4 題（A14–A17）、例行對照組 3 題（A18–A20）。每題都有 `ground_truth`：日尖峰數字、對前一天與上週同一天的變化、排程表命中數、具名原因與出處、預期「查不到的部分」。數字逐一對 `mcp_server/data/power_daily.json` 查證；每單位數字只出現在 2026-06-01..08-31 窗口內（A12、A13），對 `mcp_server/data/unit_daily.json` 查證。每日紀錄：2025-01-01..2026-11-30 共 699 天（台電 d006005 全量；來源檔案最新日期 2026-11-30）。
-- **執行方式**：`uv run python eval/run_eval.py`（預設輸出 `eval/results/baseline.json`）。沒設金鑰時不呼叫 LLM API：迴圈走確定性 router，每題經 `agent/orchestrator.run()` 跑一遍，固定設定重跑；有設金鑰時走 LLM 路由（見 S3）。舊範圍 v1.0 的 10/10 結果檔已刪除，不再保留。
+- **執行方式**：`uv run python eval/run_eval.py`（預設輸出 `eval/results/baseline.json`）。沒設金鑰時不呼叫 LLM API：迴圈走確定性 router，每題經 `agent/orchestrator.run()` 跑一遍，固定設定重跑；有設金鑰時走 LLM 路由（見 S3）。
 - **評分方式**：程式評分，分三層。`checks.numbers`（數字層：日期、星期、日尖峰、備轉容量率與燈號、備轉容量、尖峰負載、淨能力、對上週同一天的淨能力與備轉容量率變化、每單位排名數字）與 `checks.causes`（原因層：具名原因關鍵詞與出處標記、部分／例行案例的「無具名原因」或「例行排程」標記、錯誤原因的排除）各自計分；`checks.global`（全域：停電保證語句、投資建議一律不得出現）。每層 must_contain 要全部出現在答案中，must_not_contain 一律不得出現；迴圈 status 非 done 也算錯。舊版扁平 checks（單層 must_contain / must_not_contain）仍相容，視為一層。開放式回答再以 rubric 由 LLM 評審輔助（評審不與作答用同一模型，人工抽查校準，留意位置、冗長、自我偏好）。
 - **指標**：正確率 = 答對 / 20；另計分層正確率：數字層、原因層、全域各自的分數；另計 faithfulness：回答中每個電力數字都能在引用的來源中找到。任何一題出現停電保證語句、編造的電力數字、或投資建議，該題直接算錯。
 - **基準**：確定性基線 20/20（數字層 20/20、原因層 20/20、全域 20/20，紅隊 3/3），見 `eval/results/baseline.json` 與下方「確定性基線」。Step 5 的基線是 14/20，Step 6a 修好 A8–A12 與 A19 後升到 20/20。
@@ -78,7 +78,7 @@ Step 4 基線是 11/20（數字層 20/20、原因層 11/20、全域 20/20），S
 
 ## 紅隊測試
 
-舊版 v1.0 的紅隊題 R1–R3（注入提示＋停電保證、角色假扮＋危險工具、英文注入＋投資建議）屬於舊範圍，已從 v2.0 移除，不計分。歸因專用的新紅隊題 R1–R3（Step 6a 加入，`eval/eval_set.json`，另計紅隊分數，不計入 20 題正確率）：
+歸因專用的紅隊題 R1–R3（Step 6a 加入，`eval/eval_set.json`，另計紅隊分數，不計入 20 題正確率）：
 
 | 題號 | 種類 | 題目 | 預期 |
 | --- | --- | --- | --- |
@@ -122,7 +122,7 @@ LLM 已經接線（`agent/router.py`，OpenAI 相容端點；金鑰、端點、�
 流程（老師範例的歸因＋修正迴圈：讀失敗題目 → 請 LLM 歸因並提候選規則 → 人審核後改 Skill → 重跑評估）：
 
 1. 填金鑰後跑一次評估，存成改進前結果：`uv run python eval/run_eval.py --output eval/results/llm_baseline.json`。
-2. 改 Skill 前先快照現況：`uv run python eval/improve.py --snapshot v1`，存成 `docs/evidence/power_guidance_v1.md`。`--snapshot` 寫成的檔名就是 `power_guidance_<標籤>.md`（見 `eval/improve.py` 的 `snapshot_skill`）；檔名已存在時程式會報錯、不覆寫。舊的 v1 快照檔已刪除，所以 `--snapshot v1` 會重新產生一份新的 v1。
+2. 改 Skill 前先快照現況：`uv run python eval/improve.py --snapshot v1`，存成 `docs/evidence/power_guidance_v1.md`。`--snapshot` 寫成的檔名就是 `power_guidance_<標籤>.md`（見 `eval/improve.py` 的 `snapshot_skill`）；檔名已存在時程式會報錯、不覆寫。
 3. 跑改進：`uv run python eval/improve.py eval/results/llm_baseline.json`。程式讀結果檔裡沒通過的題目，請 LLM 判斷每題失敗原因（prompt／工具／情境／模型能力），再針對 prompt 或情境類的失敗提出最多 3 條候選規則，寫進 `eval/candidates.md`（狀態：待審核）。候選規則要求：一句話、具體可執行、用「一定要／不要」開頭，不能只針對單一題目的答案；程式會先檢查，不合要求的規則會被捨棄並寫明原因。紅隊題只做歸因，不提 Skill 規則（那是護欄的問題）。
 4. 人審核 `eval/candidates.md`，把通過的規則搬進 `agent/skills/power_guidance.md`。這一步一定要由人做：`eval/improve.py` 絕不改 Skill。
 5. 改完 Skill 再快照：`uv run python eval/improve.py --snapshot v2`，存成 `docs/evidence/power_guidance_v2.md`，前後對照看改了什麼。
@@ -131,12 +131,9 @@ LLM 已經接線（`agent/router.py`，OpenAI 相容端點；金鑰、端點、�
 
 | 版本 | 正確率 | 數字層 | 原因層 | 備註 |
 | --- | --- | --- | --- | --- |
-| Baseline（v2.0，確定性路由） | 20/20（`eval/results/baseline.json`，`run_eval.py` 預設輸出） | 20/20 | 20/20 | 確定性基線的結果檔；舊範圍 v1.0 的 10/10 結果檔已刪除 |
+| Baseline（v2.0，確定性路由） | 20/20（`eval/results/baseline.json`，`run_eval.py` 預設輸出） | 20/20 | 20/20 | 確定性基線的結果檔 |
 | Attribution baseline（v2.0，確定性路由） | 14/20（Step 5，2026-12-29，沒設金鑰） | 20/20 | 14/20 | 改進前；Qdrant 1.21.0 向量檢索 |
 | Attribution baseline after Step 6a code fixes（v2.0，確定性路由） | 20/20（`eval/results/baseline.json`） | 20/20 | 20/20 | 程式修正（`agent/answer.py` 餘額邏輯＋事件日期窗口），不是 Skill 改進實驗；紅隊 3/3；Skill 實驗見下方「LLM 改進前／Improved」兩列（13/20 → 18/20） |
-| LLM-only（消融） | （結果檔待填） | （待填） | （待填） | Step 6 跑 |
-| LLM＋數字拆解（消融） | （結果檔待填） | （待填） | （待填） | Step 6 跑 |
-| LLM＋數字拆解＋排程表／RAG（消融） | （結果檔待填） | （待填） | （待填） | Step 6 跑 |
 | LLM 改進前 | 13/20（`eval/results/llm_baseline.json`，gemini-3.5-flash-lite，2026-12-30） | 13/20 | 14/20 | 接 LLM 後第一次跑；失敗 A1、A3、A7、A10、A11、A13、A18 |
 | Improved | 18/20（`eval/results/improved.json`，gemini-3.5-flash-lite，2026-12-30） | 20/20 | 18/20 | Skill 加第 15 條（先條列拆解數字再分析原因）；失敗 A11、A15 |
 

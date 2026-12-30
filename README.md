@@ -143,4 +143,4 @@ pyproject.toml    套件清單（uv）；uv.lock 鎖定版本；.python-version 
 - [TESTING.md](docs/TESTING.md)：S1–S6 測試指南
 - [GOVERNANCE.md](docs/GOVERNANCE.md)：治理：權限、風險、留存紀錄
 - [AI_USAGE.md](docs/AI_USAGE.md)：AI 使用說明
-- `AGENTS.md`：給 coding agent 的專案說明
+- [AGENTS.md](AGENTS.md)：給 coding agent 的專案說明

@@ -1,4 +1,4 @@
-"""預設工具（S1）：stub 模式下迴圈用的工具實作。
+"""預設工具（S1）：本機迴圈用的工具實作。
 
 先讀真正的 MCP 資料（mcp_server/data/*.json，已查證的評估用資料子集）；讀不到或為空時
 回傳「尚未載入」的說明，不編造備轉容量率、用電量或發電佔比。
@@ -14,7 +14,7 @@ import json
 import os
 from urllib.parse import urlparse
 
-_EMPTY_NOTE = "目前尚未載入已查證的台電資料（mcp_server/data 仍為空佔位符），請先以台電公開資料查證後填入。"
+_EMPTY_NOTE = "目前尚未載入已查證的台電資料，請先確認 mcp_server/data 與 MongoDB 是否可用。"
 
 # server 提供的電力工具；rag_search 是本機 RAG，不走 MCP。
 _MCP_TOOL_NAMES = ("get_power_status", "get_power_trend", "decompose_change",
@@ -30,7 +30,7 @@ def get_power_status(date: str = "") -> dict:
             return data
     except Exception:
         pass
-    return {"records": [], "note": _EMPTY_NOTE, "source": "台電公開資料（待填入）"}
+    return {"records": [], "note": _EMPTY_NOTE, "source": "台電公開資料（未讀到）"}
 
 
 def get_power_trend(days: int = 7) -> dict:
@@ -43,7 +43,7 @@ def get_power_trend(days: int = 7) -> dict:
     except Exception:
         pass
     return {"records": [], "days": days, "note": _EMPTY_NOTE,
-            "source": "台電公開資料（待填入）"}
+            "source": "台電公開資料（未讀到）"}
 
 
 def decompose_change(date: str = "") -> dict:
@@ -55,7 +55,7 @@ def decompose_change(date: str = "") -> dict:
             return data
     except Exception:
         pass
-    return {"date": date, "error": _EMPTY_NOTE, "source": "台電公開資料（待填入）"}
+    return {"date": date, "error": _EMPTY_NOTE, "source": "台電公開資料（未讀到）"}
 
 
 def rank_unit_changes(date: str = "", vs: str = "last_week", top_n: int = 5) -> dict:
@@ -68,7 +68,7 @@ def rank_unit_changes(date: str = "", vs: str = "last_week", top_n: int = 5) -> 
     except Exception:
         pass
     return {"date": date, "vs": vs, "baseline_date": "",
-            "error": _EMPTY_NOTE, "source": "台電公開資料（待填入）"}
+            "error": _EMPTY_NOTE, "source": "台電公開資料（未讀到）"}
 
 
 def get_outage_schedule(date: str = "", unit: str = "") -> dict:
@@ -81,7 +81,7 @@ def get_outage_schedule(date: str = "", unit: str = "") -> dict:
     except Exception:
         pass
     return {"date": date, "row_count": 0, "distinct_units": 0, "units": [],
-            "rows": [], "error": _EMPTY_NOTE, "source": "台電公開資料（待填入）"}
+            "rows": [], "error": _EMPTY_NOTE, "source": "台電公開資料（未讀到）"}
 
 
 def rag_search(query: str, k: int = 3) -> list:

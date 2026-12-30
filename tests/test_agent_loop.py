@@ -1,4 +1,4 @@
-"""S1 Agent 迴圈的測試（stub 模式——不需要 LLM 金鑰）。"""
+"""S1 Agent 迴圈的測試（確定性路由——不需要 LLM 金鑰）。"""
 from pathlib import Path
 
 from agent.loop import MAX_STEPS, run_loop, system_prompt

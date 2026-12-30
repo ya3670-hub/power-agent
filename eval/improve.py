@@ -160,7 +160,7 @@ def snapshot_skill(label: str) -> Path:
     """把目前的 Skill 存進 docs/evidence/power_guidance_<label>.md（改 Skill 前後各存一次）。"""
     target = EVIDENCE_DIR / f"power_guidance_{label}.md"
     if target.exists():
-        raise ImproveError(f"{target} 已經存在：換個標籤，或先確認舊檔是不是要留著。")
+        raise ImproveError(f"{target} 已經存在：換個標籤，或先確認已存在的檔案是不是要留著。")
     if not SKILL_PATH.exists():
         raise ImproveError(f"找不到 Skill：{SKILL_PATH}")
     EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)
