@@ -34,14 +34,14 @@ Python 3.11（uv 管理）、FastMCP（自建 MCP server `power-mcp`）、Qdrant
 - 多語 embedding（RAG 預設模型，見 `rag/store.py`）：`uv sync --extra rag` 裝 CPU 版 torch 與 sentence-transformers（見 `pyproject.toml` 的 rag extra）；沒裝時 RAG 拋錯、改走備援語料（Qdrant 沒有內建 embedding）。Docker 與 CI 不裝。
 - RAG 建索引：先 `docker compose up -d qdrant` 把向量庫跑起來，再 `uv run python rag/ingest.py`（寫入 Qdrant server，collection `power_rag`，語料 10 篇、15 個 chunk）
 - 評估：`uv run python eval/run_eval.py --output eval/results/baseline.json`（預設輸出就是 `baseline.json`；20 題歸因評估集 v2.0，確定性基線 20/20，紅隊 3/3）
-- 測試：`uv run python -m pytest`（172 題全過）
+- 測試：`uv run python -m pytest`（175 題全過）
 - 一鍵檢查：`bash scripts/check_all.sh`（PASS 7、FAIL 0、SKIP 1；沒 Docker 時 `docker compose config` 那項 SKIP）
 
 ## 檔案地圖
 - `agent/loop.py`：自建 agent loop（S1），步數上限 8；讀本檔（AGENTS.md）與 `agent/skills/power_guidance.md` 併入 system prompt——改本檔的文字會直接改變 agent 的行為，改完要重跑評估
 - `agent/router.py`：路由，先問 LLM（OpenAI 相容端點），沒金鑰或失敗時走確定性規則
 - `agent/orchestrator.py` + `agent/workers/`：Multi-Agent 加分，三個 Worker 分三層（data 查數字層、analysis 做機組與排程拆解、report 組三段式答案＋來源審查），共用同一套迴圈、工具、路由與組裝
-- `agent/skills/power_guidance.md`：Agent Skill，14 條歸因規則，S3 改進點放在這裡
+- `agent/skills/power_guidance.md`：Agent Skill，15 條歸因規則，S3 改進點放在這裡
 - `agent/tools/`：`calculator.py`（本地工具）、`rag_search.py`、`confirm.py`
 - `mcp_server/server.py`：自建 MCP，歸因工具 `decompose_change`（數字拆解）、`rank_unit_changes`（機組變動排名）、`get_outage_schedule`（查停機排程）；另有 `get_power_status`、`get_power_trend` 只供一般供電查詢，不在歸因流程裡；每日資料先讀 MongoDB，連不上改讀 JSON
 - `mcp_server/data/power_daily.json`、`unit_daily.json`、`outage_schedule.json`、`unit_mapping.json`：已查證的每日資料（699 天，2025-01-01..2026-11-30）、每單位每日發電量（13,892 列，2026-06-01..08-31）、大修停機排程（138 列）與機組對照表

@@ -46,6 +46,8 @@ services:
     command: [".venv/bin/uvicorn", "app.web:app", "--host", "0.0.0.0", "--port", "8080"]
     ports:
       - "8080:8080"
+    volumes:
+      - ./eval/results:/app/eval/results:ro
     environment:
       - MCP_URL=http://mcp:8001
       - MONGO_URI=mongodb://mongo:27017/power_agent
