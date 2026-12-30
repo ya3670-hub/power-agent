@@ -102,15 +102,16 @@ def test_each_worker_loads_its_skill():
 
 
 def test_shared_guidance_skill_loads():
-    # 共用 Skill 也轉成同一格式：frontmatter + 編號步驟；歸因版 14 條規則。
+    # 共用 Skill 也轉成同一格式：frontmatter + 編號步驟；歸因版 15 條規則。
     skill = load_skill("power_guidance")
     assert skill["name"] == "power-guidance"
-    assert len(skill["steps"]) == 14
+    assert len(skill["steps"]) == 15
     assert "不保證是否停電" in skill["steps"][0]
     assert "燈號門檻" in skill["steps"][4]
     assert "三段" in skill["steps"][5]
     assert "三層" in skill["steps"][6]
     assert "3 天" in skill["steps"][10]
+    assert "先條列拆解數字" in skill["steps"][14]
 
 
 def test_data_worker_returns_decompose_numbers():
