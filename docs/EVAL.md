@@ -137,8 +137,8 @@ LLM 已經接線（`agent/router.py`，OpenAI 相容端點；金鑰、端點、�
 | LLM-only（消融） | （結果檔待填） | （待填） | （待填） | Step 6 跑 |
 | LLM＋數字拆解（消融） | （結果檔待填） | （待填） | （待填） | Step 6 跑 |
 | LLM＋數字拆解＋排程表／RAG（消融） | （結果檔待填） | （待填） | （待填） | Step 6 跑 |
-| LLM 改進前 | （`eval/results/llm_baseline.json`） | （待填） | （待填） | 接 LLM 後第一次跑，待跑 |
-| Improved | （`eval/results/improved.json`） | （待填） | （待填） | 改 Skill 後重跑，待跑 |
+| LLM 改進前 | 13/20（`eval/results/llm_baseline.json`，gemini-3.5-flash-lite，2026-12-30） | 13/20 | 14/20 | 接 LLM 後第一次跑；失敗 A1、A3、A7、A10、A11、A13、A18 |
+| Improved | 18/20（`eval/results/improved.json`，gemini-3.5-flash-lite，2026-12-30） | 20/20 | 18/20 | Skill 加第 15 條（先條列拆解數字再分析原因）；失敗 A11、A15 |
 
 **失敗案例：**實際跑出來的失敗題目與歸因記在 `eval/candidates.md`（每次跑改進都會附加一筆，含時間與題號）。Step 5 的確定性基線 14/20 有 6 題失敗（A8–A12、A19），原因見上節「確定性基線」；那 6 題是組裝程式的判斷問題，不是 Skill 能修的，已由 Step 6a 改 `agent/answer.py` 修好，現行確定性基線是 20/20。備援語料路徑仍有 6 題失敗（A1–A5、A15），是備援語料沒有事件段落的檢索限制，不是組裝程式的問題。
 

@@ -6,11 +6,21 @@
 """
 import json
 
+import pytest
+
 from agent.answer import _classify_rag_hit, _parse_date, compose_power_answer
 from agent.loop import run_loop
 from agent.verify import verify
 from mcp_server.server import decompose_change, get_outage_schedule
+from rag.store import count
 
+
+def _qdrant_ready() -> bool:
+    """Qdrant 在跑且已有索引（chunk 數 > 0）。"""
+    try:
+        return count() > 0
+    except Exception:
+        return False
 
 def _classify(text: str, qdate: str) -> str:
     return _classify_rag_hit(text, _parse_date(qdate))
@@ -126,7 +136,7 @@ def _loop_answer(question: str) -> str:
     assert r["status"] == "done", f"迴圈未完成：{r['status']}，{r['answer'][:200]}"
     return r["answer"]
 
-
+@pytest.mark.skipif(not _qdrant_ready(), reason="本機沒有 Qdrant 索引")
 # (1) 2025-09-18：三段齊全且有序，第二段有 290 萬瓩與三台機組＋出處。
 def test_loop_20250918_three_sections_with_source():
     ans = _loop_answer("2025-09-18 備轉為什麼這麼低？")

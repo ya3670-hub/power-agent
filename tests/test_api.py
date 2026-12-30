@@ -1,10 +1,19 @@
 """網頁 Demo（FastAPI）的測試：路由、頁面載入、問答端點。"""
+import pytest
 from fastapi.testclient import TestClient
 
 from app.web import DEMO_QUESTION, app
+from rag.store import count
 
 client = TestClient(app)
 
+
+def _qdrant_ready() -> bool:
+    """Qdrant 在跑且已有索引（chunk 數 > 0）。"""
+    try:
+        return count() > 0
+    except Exception:
+        return False
 
 def test_health():
     r = client.get("/health")
@@ -32,7 +41,7 @@ def test_api_stats_shape():
     assert "daily" in data and "queries" in data
     assert "eval" in data and "tests" in data and "health" in data
 
-
+@pytest.mark.skipif(not _qdrant_ready(), reason="本機沒有 Qdrant 索引")
 def test_api_ask_demo_question():
     # 走與 CLI 相同的迴圈；沒裝 RAG 時走備援語料，答案數字仍由 MCP 工具提供。
     # 歸因四件套 4 步＋迴圈驗證 1 步，共 5 步。
