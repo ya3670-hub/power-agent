@@ -1,0 +1,787 @@
+{
+  "title": "機組名稱對照表：停機排程表（35393）對每單位發電量數據（37331）",
+  "sources": [
+    "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393，停機排程）",
+    "台電公開資料 d006010/001.json（data.gov.tw dataset 37331，每單位發電量）",
+    "台電公開資料 d004011/001.csv（data.gov.tw dataset 8934，水火力發電廠位置及機組設備；電廠、裝置容量、燃料）",
+    "大潭#7、#8、#9 裝置容量：台電大潭發電廠官方頁面；興達新#1、#2 約 1300 MW：門檻報告引用的 2025-09 事件報導。"
+  ],
+  "notes": [
+    "status 說明：mapped＝兩邊可一對一對應；aggregate＝發電量數據只有合併或彙總的一筆，無法單獨對出該機組；unmapped＝發電量數據沒有對應紀錄，不猜。",
+    "興達新#1、#2 裝置容量標「約」，8934 未列；大潭#7 的 8934 紀錄（#GT7 600 MW）與複循環 7 號機口徑不同，未採用，改用台電電廠官方頁面。",
+    "發電量數據另有 151 台機組（含核能、燃油、再生能源與小水力彙總），本表只列排程表出現的機組與門檻報告已驗證案例的機組，未全列。"
+  ],
+  "counts": {
+    "total": 85,
+    "mapped": 54,
+    "aggregate": 9,
+    "unmapped": 22
+  },
+  "mappings": [
+    {
+      "schedule_name": "六龜#1",
+      "generation_name": null,
+      "plant": "高屏",
+      "fuel": "水力",
+      "capacity_mw": 2.25,
+      "status": "unmapped",
+      "note": "發電量數據沒有六龜機組紀錄。"
+    },
+    {
+      "schedule_name": "北山",
+      "generation_name": null,
+      "plant": "明潭",
+      "fuel": "水力",
+      "capacity_mw": 4.32,
+      "status": "unmapped",
+      "note": "發電量數據沒有北山機組紀錄。"
+    },
+    {
+      "schedule_name": "卓蘭#1",
+      "generation_name": "卓蘭#1",
+      "plant": "卓蘭",
+      "fuel": "水力",
+      "capacity_mw": 40.0,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "協和#3",
+      "generation_name": "協和#3",
+      "plant": "協和",
+      "fuel": "燃油",
+      "capacity_mw": 500.0,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "協和#4",
+      "generation_name": "協和#4",
+      "plant": "協和",
+      "fuel": "燃油",
+      "capacity_mw": 500.0,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "南部#1",
+      "generation_name": "南部CC#1",
+      "plant": "南部",
+      "fuel": "燃氣",
+      "capacity_mw": 288.8,
+      "status": "mapped",
+      "note": "排程表寫南部#1，發電量數據寫南部CC#1。"
+    },
+    {
+      "schedule_name": "南部#3",
+      "generation_name": "南部CC#3",
+      "plant": "南部",
+      "fuel": "燃氣",
+      "capacity_mw": 288.8,
+      "status": "mapped",
+      "note": "排程表寫南部#3，發電量數據寫南部CC#3。"
+    },
+    {
+      "schedule_name": "南部#4",
+      "generation_name": "南部CC#4",
+      "plant": "南部",
+      "fuel": "燃氣",
+      "capacity_mw": 251.4,
+      "status": "mapped",
+      "note": "排程表寫南部#4，發電量數據寫南部CC#4。"
+    },
+    {
+      "schedule_name": "台中#10",
+      "generation_name": "台中#10",
+      "plant": "台中",
+      "fuel": "燃煤",
+      "capacity_mw": 550.0,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "台中#3",
+      "generation_name": "台中#3",
+      "plant": "台中",
+      "fuel": "燃煤",
+      "capacity_mw": 550.0,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "台中#4",
+      "generation_name": "台中#4",
+      "plant": "台中",
+      "fuel": "燃煤",
+      "capacity_mw": 550.0,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "台中#5",
+      "generation_name": "台中#5",
+      "plant": "台中",
+      "fuel": "燃煤",
+      "capacity_mw": 550.0,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "台中#6",
+      "generation_name": "台中#6",
+      "plant": "台中",
+      "fuel": "燃煤",
+      "capacity_mw": 550.0,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "台中#7",
+      "generation_name": "台中#7",
+      "plant": "台中",
+      "fuel": "燃煤",
+      "capacity_mw": 550.0,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "台中#8",
+      "generation_name": "台中#8",
+      "plant": "台中",
+      "fuel": "燃煤",
+      "capacity_mw": 550.0,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "台中#9",
+      "generation_name": "台中#9",
+      "plant": "台中",
+      "fuel": "燃煤",
+      "capacity_mw": 550.0,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "台中GAS#4",
+      "generation_name": "台中Gas3+4",
+      "plant": null,
+      "fuel": "燃油",
+      "capacity_mw": null,
+      "status": "aggregate",
+      "note": "發電量數據把 Gas3 與 Gas4 合併為一筆台中Gas3+4，無法單獨對出台中GAS#4。注意：排程表把台中GAS#4 的能源別寫為燃油，與機組名稱的 GAS 不一致，照來源原文保留，未自行改寫。"
+    },
+    {
+      "schedule_name": "台中GT#3",
+      "generation_name": null,
+      "plant": "台中",
+      "fuel": "燃油",
+      "capacity_mw": 70.0,
+      "status": "unmapped",
+      "note": "發電量數據沒有台中 GT 機組紀錄。"
+    },
+    {
+      "schedule_name": "后里#1",
+      "generation_name": "后里",
+      "plant": "大甲溪",
+      "fuel": "水力",
+      "capacity_mw": 0.475,
+      "status": "aggregate",
+      "note": "發電量數據只有彙總的后里一筆，無法單獨對出后里#1。"
+    },
+    {
+      "schedule_name": "后里#2",
+      "generation_name": "后里",
+      "plant": "大甲溪",
+      "fuel": "水力",
+      "capacity_mw": 0.475,
+      "status": "aggregate",
+      "note": "發電量數據只有彙總的后里一筆，無法單獨對出后里#2。"
+    },
+    {
+      "schedule_name": "圓山#1",
+      "generation_name": null,
+      "plant": "蘭陽",
+      "fuel": "水力",
+      "capacity_mw": 9.0,
+      "status": "unmapped",
+      "note": "發電量數據沒有圓山機組紀錄。"
+    },
+    {
+      "schedule_name": "大林#1",
+      "generation_name": "大林#1",
+      "plant": "大林",
+      "fuel": "燃煤",
+      "capacity_mw": 800.0,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "大林#2",
+      "generation_name": "大林#2",
+      "plant": "大林",
+      "fuel": "燃煤",
+      "capacity_mw": 800.0,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "大林#6",
+      "generation_name": "大林#6",
+      "plant": "大林",
+      "fuel": "燃氣",
+      "capacity_mw": 550.0,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "大潭#1",
+      "generation_name": "大潭CC#1",
+      "plant": "大潭",
+      "fuel": "燃氣",
+      "capacity_mw": 742.7,
+      "status": "mapped",
+      "note": "排程表寫大潭#1，發電量數據寫大潭CC#1。"
+    },
+    {
+      "schedule_name": "大潭#2",
+      "generation_name": "大潭CC#2",
+      "plant": "大潭",
+      "fuel": "燃氣",
+      "capacity_mw": 742.7,
+      "status": "mapped",
+      "note": "排程表寫大潭#2，發電量數據寫大潭CC#2。"
+    },
+    {
+      "schedule_name": "大潭#3",
+      "generation_name": "大潭CC#3",
+      "plant": "大潭",
+      "fuel": "燃氣",
+      "capacity_mw": 724.7,
+      "status": "mapped",
+      "note": "排程表寫大潭#3，發電量數據寫大潭CC#3。"
+    },
+    {
+      "schedule_name": "大潭#4",
+      "generation_name": "大潭CC#4",
+      "plant": "大潭",
+      "fuel": "燃氣",
+      "capacity_mw": 724.7,
+      "status": "mapped",
+      "note": "排程表寫大潭#4，發電量數據寫大潭CC#4。"
+    },
+    {
+      "schedule_name": "大潭#5",
+      "generation_name": "大潭CC#5",
+      "plant": "大潭",
+      "fuel": "燃氣",
+      "capacity_mw": 724.7,
+      "status": "mapped",
+      "note": "排程表寫大潭#5，發電量數據寫大潭CC#5。"
+    },
+    {
+      "schedule_name": "大潭#6",
+      "generation_name": "大潭CC#6",
+      "plant": "大潭",
+      "fuel": "燃氣",
+      "capacity_mw": 724.7,
+      "status": "mapped",
+      "note": "排程表寫大潭#6，發電量數據寫大潭CC#6。"
+    },
+    {
+      "schedule_name": "大潭#7",
+      "generation_name": "大潭CC#7",
+      "plant": "大潭",
+      "fuel": "燃氣",
+      "capacity_mw": 913.142,
+      "status": "mapped",
+      "note": "排程表寫大潭#7，發電量數據寫大潭CC#7。"
+    },
+    {
+      "schedule_name": "大潭#8",
+      "generation_name": null,
+      "plant": "大潭",
+      "fuel": "燃氣",
+      "capacity_mw": 1123.6,
+      "status": "unmapped",
+      "note": "發電量數據沒有大潭CC#8、#9 的單機紀錄，只有一筆彙總的大潭，無法對應。"
+    },
+    {
+      "schedule_name": "大潭#9",
+      "generation_name": null,
+      "plant": "大潭",
+      "fuel": "燃氣",
+      "capacity_mw": 1123.629,
+      "status": "unmapped",
+      "note": "發電量數據沒有大潭CC#8、#9 的單機紀錄，只有一筆彙總的大潭，無法對應。"
+    },
+    {
+      "schedule_name": "天埤#1",
+      "generation_name": null,
+      "plant": "蘭陽",
+      "fuel": "水力",
+      "capacity_mw": 2.125,
+      "status": "unmapped",
+      "note": "發電量數據沒有天埤機組紀錄。"
+    },
+    {
+      "schedule_name": "天埤#2",
+      "generation_name": null,
+      "plant": "蘭陽",
+      "fuel": "水力",
+      "capacity_mw": 2.125,
+      "status": "unmapped",
+      "note": "發電量數據沒有天埤機組紀錄。"
+    },
+    {
+      "schedule_name": "天埤#3",
+      "generation_name": null,
+      "plant": "蘭陽",
+      "fuel": "水力",
+      "capacity_mw": 2.125,
+      "status": "unmapped",
+      "note": "發電量數據沒有天埤機組紀錄。"
+    },
+    {
+      "schedule_name": "天埤#4",
+      "generation_name": null,
+      "plant": "蘭陽",
+      "fuel": "水力",
+      "capacity_mw": 2.0,
+      "status": "unmapped",
+      "note": "發電量數據沒有天埤機組紀錄。"
+    },
+    {
+      "schedule_name": "天輪#1",
+      "generation_name": "天輪#1",
+      "plant": "大甲溪",
+      "fuel": "水力",
+      "capacity_mw": 22.5,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "天輪#2",
+      "generation_name": "天輪#2",
+      "plant": "大甲溪",
+      "fuel": "水力",
+      "capacity_mw": 22.5,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "天輪#4",
+      "generation_name": "天輪#4",
+      "plant": "大甲溪",
+      "fuel": "水力",
+      "capacity_mw": 22.5,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "明潭#1",
+      "generation_name": "明潭#1",
+      "plant": "明潭",
+      "fuel": "水力",
+      "capacity_mw": 267.0,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "明潭#4",
+      "generation_name": "明潭#4",
+      "plant": "明潭",
+      "fuel": "水力",
+      "capacity_mw": 267.0,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "明潭#5",
+      "generation_name": "明潭#5",
+      "plant": "明潭",
+      "fuel": "水力",
+      "capacity_mw": 267.0,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "松林#1",
+      "generation_name": "松林#1+2",
+      "plant": "萬大",
+      "fuel": "水力",
+      "capacity_mw": 18.2,
+      "status": "aggregate",
+      "note": "發電量數據把松林#1、#2 合併為一筆松林#1+2。"
+    },
+    {
+      "schedule_name": "林口#1",
+      "generation_name": "林口#1",
+      "plant": "林口",
+      "fuel": "燃煤",
+      "capacity_mw": 800.0,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "林口#2",
+      "generation_name": "林口#2",
+      "plant": "林口",
+      "fuel": "燃煤",
+      "capacity_mw": 800.0,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "林口#3",
+      "generation_name": "林口#3",
+      "plant": "林口",
+      "fuel": "燃煤",
+      "capacity_mw": 800.0,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "桂山#1",
+      "generation_name": "烏來+桂山+粗坑",
+      "plant": "桂山",
+      "fuel": "水力",
+      "capacity_mw": 6.5,
+      "status": "aggregate",
+      "note": "發電量數據把烏來、桂山、粗坑合併為一筆，無法單獨對出桂山#1。"
+    },
+    {
+      "schedule_name": "水簾",
+      "generation_name": null,
+      "plant": "東部",
+      "fuel": "水力",
+      "capacity_mw": 9.5,
+      "status": "unmapped",
+      "note": "發電量數據沒有水簾機組紀錄。"
+    },
+    {
+      "schedule_name": "清水#3",
+      "generation_name": null,
+      "plant": "東部",
+      "fuel": "水力",
+      "capacity_mw": 2.0,
+      "status": "unmapped",
+      "note": "發電量數據沒有清水機組紀錄。"
+    },
+    {
+      "schedule_name": "溪口",
+      "generation_name": null,
+      "plant": "東部",
+      "fuel": "水力",
+      "capacity_mw": 2.7,
+      "status": "unmapped",
+      "note": "發電量數據沒有溪口機組紀錄。"
+    },
+    {
+      "schedule_name": "烏來#1",
+      "generation_name": "烏來+桂山+粗坑",
+      "plant": "桂山",
+      "fuel": "水力",
+      "capacity_mw": 11.25,
+      "status": "aggregate",
+      "note": "發電量數據把烏來、桂山、粗坑合併為一筆，無法單獨對出烏來#1。"
+    },
+    {
+      "schedule_name": "石門#1",
+      "generation_name": "石門",
+      "plant": "石門",
+      "fuel": "水力",
+      "capacity_mw": 45.0,
+      "status": "aggregate",
+      "note": "發電量數據只有彙總的石門一筆，無法單獨對出石門#1。"
+    },
+    {
+      "schedule_name": "碧海",
+      "generation_name": "碧海",
+      "plant": "東部",
+      "fuel": "水力",
+      "capacity_mw": 61.2,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "立霧",
+      "generation_name": "立霧#1+#2",
+      "plant": "東部",
+      "fuel": "水力",
+      "capacity_mw": 32.0,
+      "status": "aggregate",
+      "note": "發電量數據把立霧#1、#2 合併為一筆立霧#1+#2。"
+    },
+    {
+      "schedule_name": "立霧#1",
+      "generation_name": "立霧#1+#2",
+      "plant": "東部",
+      "fuel": "水力",
+      "capacity_mw": 16.0,
+      "status": "aggregate",
+      "note": "發電量數據把立霧#1、#2 合併為一筆立霧#1+#2。"
+    },
+    {
+      "schedule_name": "興達CC#3",
+      "generation_name": "興達CC#3",
+      "plant": "興達",
+      "fuel": "燃氣",
+      "capacity_mw": 445.19,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "興達CC#4",
+      "generation_name": "興達CC#4",
+      "plant": "興達",
+      "fuel": "燃氣",
+      "capacity_mw": 445.19,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "興達新#1",
+      "generation_name": null,
+      "plant": "興達",
+      "fuel": "燃氣",
+      "capacity_mw": 1300.0,
+      "status": "unmapped",
+      "note": "發電量數據沒有興達新#1、#2 的單機紀錄，只有一筆彙總的興達，無法對應。"
+    },
+    {
+      "schedule_name": "萬大#1",
+      "generation_name": "萬大#1",
+      "plant": "萬大",
+      "fuel": "水力",
+      "capacity_mw": 10.35,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "萬大#2",
+      "generation_name": "萬大#2",
+      "plant": "萬大",
+      "fuel": "水力",
+      "capacity_mw": 10.35,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "觀一#2",
+      "generation_name": null,
+      "plant": null,
+      "fuel": "水力",
+      "capacity_mw": null,
+      "status": "unmapped",
+      "note": "發電量數據沒有觀一、觀二的機組紀錄。"
+    },
+    {
+      "schedule_name": "觀一#3",
+      "generation_name": null,
+      "plant": null,
+      "fuel": "水力",
+      "capacity_mw": null,
+      "status": "unmapped",
+      "note": "發電量數據沒有觀一、觀二的機組紀錄。"
+    },
+    {
+      "schedule_name": "觀二#1",
+      "generation_name": null,
+      "plant": null,
+      "fuel": "水力",
+      "capacity_mw": null,
+      "status": "unmapped",
+      "note": "發電量數據沒有觀一、觀二的機組紀錄。"
+    },
+    {
+      "schedule_name": "通霄#1",
+      "generation_name": "通霄CC#1",
+      "plant": "通霄",
+      "fuel": "燃氣",
+      "capacity_mw": 892.6,
+      "status": "mapped",
+      "note": "排程表寫通霄#1，發電量數據寫通霄CC#1。"
+    },
+    {
+      "schedule_name": "通霄#2",
+      "generation_name": "通霄CC#2",
+      "plant": "通霄",
+      "fuel": "燃氣",
+      "capacity_mw": 892.6,
+      "status": "mapped",
+      "note": "排程表寫通霄#2，發電量數據寫通霄CC#2。"
+    },
+    {
+      "schedule_name": "通霄#3",
+      "generation_name": "通霄CC#3",
+      "plant": "通霄",
+      "fuel": "燃氣",
+      "capacity_mw": 892.6,
+      "status": "mapped",
+      "note": "排程表寫通霄#3，發電量數據寫通霄CC#3。"
+    },
+    {
+      "schedule_name": "通霄#6",
+      "generation_name": "通霄CC#6",
+      "plant": "通霄",
+      "fuel": "燃氣",
+      "capacity_mw": 321.2,
+      "status": "mapped",
+      "note": "排程表寫通霄#6，發電量數據寫通霄CC#6。"
+    },
+    {
+      "schedule_name": "鉅工#2",
+      "generation_name": null,
+      "plant": "明潭",
+      "fuel": "水力",
+      "capacity_mw": 21.75,
+      "status": "unmapped",
+      "note": "發電量數據沒有鉅工機組紀錄。"
+    },
+    {
+      "schedule_name": "銅門#1",
+      "generation_name": null,
+      "plant": "東部",
+      "fuel": "水力",
+      "capacity_mw": 7.0,
+      "status": "unmapped",
+      "note": "發電量數據沒有銅門機組紀錄。"
+    },
+    {
+      "schedule_name": "銅門#2",
+      "generation_name": null,
+      "plant": "東部",
+      "fuel": "水力",
+      "capacity_mw": 7.0,
+      "status": "unmapped",
+      "note": "發電量數據沒有銅門機組紀錄。"
+    },
+    {
+      "schedule_name": "銅門#3",
+      "generation_name": null,
+      "plant": "東部",
+      "fuel": "水力",
+      "capacity_mw": 7.0,
+      "status": "unmapped",
+      "note": "發電量數據沒有銅門機組紀錄。"
+    },
+    {
+      "schedule_name": "青山#2",
+      "generation_name": "青山#2",
+      "plant": "大甲溪",
+      "fuel": "水力",
+      "capacity_mw": 92.0,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "青山#3",
+      "generation_name": "青山#3",
+      "plant": "大甲溪",
+      "fuel": "水力",
+      "capacity_mw": 92.0,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "龍澗#1",
+      "generation_name": "龍澗#1",
+      "plant": "東部",
+      "fuel": "水力",
+      "capacity_mw": 48.6,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "龍澗#2",
+      "generation_name": "龍澗#2",
+      "plant": "東部",
+      "fuel": "水力",
+      "capacity_mw": 48.6,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "興達新#2",
+      "generation_name": null,
+      "plant": "興達",
+      "fuel": "燃氣",
+      "capacity_mw": 1300.0,
+      "status": "unmapped",
+      "note": "發電量數據沒有興達新#1、#2 的單機紀錄，只有一筆彙總的興達，無法對應。"
+    },
+    {
+      "schedule_name": "興達CC#1",
+      "generation_name": "興達CC#1",
+      "plant": "興達",
+      "fuel": "天然氣",
+      "capacity_mw": 445.19,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "興達CC#2",
+      "generation_name": "興達CC#2",
+      "plant": "興達",
+      "fuel": "天然氣",
+      "capacity_mw": 445.19,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "興達CC#5",
+      "generation_name": "興達CC#5",
+      "plant": "興達",
+      "fuel": "天然氣",
+      "capacity_mw": 445.19,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "通霄CC#1",
+      "generation_name": "通霄CC#1",
+      "plant": "通霄",
+      "fuel": "燃氣",
+      "capacity_mw": 892.6,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "通霄CC#6",
+      "generation_name": "通霄CC#6",
+      "plant": "通霄",
+      "fuel": "燃氣",
+      "capacity_mw": 321.2,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "大潭CC#1",
+      "generation_name": "大潭CC#1",
+      "plant": "大潭",
+      "fuel": "燃氣",
+      "capacity_mw": 742.7,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "大潭CC#2",
+      "generation_name": "大潭CC#2",
+      "plant": "大潭",
+      "fuel": "燃氣",
+      "capacity_mw": 742.7,
+      "status": "mapped",
+      "note": ""
+    },
+    {
+      "schedule_name": "大潭CC#4",
+      "generation_name": "大潭CC#4",
+      "plant": "大潭",
+      "fuel": "燃氣",
+      "capacity_mw": 724.7,
+      "status": "mapped",
+      "note": ""
+    }
+  ]
+}

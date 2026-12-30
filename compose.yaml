@@ -1,0 +1,147 @@
+# 一行啟動：docker compose up
+# 服務：app（一次性 CLI，跑 Demo 題目後結束）、web（網頁 Demo，8080；輸入框問一個問題走完整流程）、
+# mcp（自建 power-mcp，8001）、qdrant（向量庫 server，6333；app 透過 QDRANT_URL 連它）、
+# mongo（mongo:7，存每日電力紀錄，27017）。
+services:
+  app:
+    build: .
+    container_name: power-agent
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+    deploy:
+      resources:
+        limits: {cpus: "1", memory: 512M}
+    environment:
+      # MCP_URL 目前是預留給後續接線用；MONGO_URI 供 db/mongo.py 讀每日紀錄、寫執行日誌。
+      - MCP_URL=http://mcp:8001
+      - MONGO_URI=mongodb://mongo:27017/power_agent
+      # 向量庫位置（rag/store.py 讀 QDRANT_URL）。
+      - QDRANT_URL=http://qdrant:6333
+      # 金鑰從 .env 讀（見 .env.example）；沒設定就為空，不把任何金鑰寫進檔。
+      - LLM_API_KEY=${LLM_API_KEY:-}
+      - LLM_BASE_URL=${LLM_BASE_URL:-}
+      - LLM_MODEL=${LLM_MODEL:-}
+    depends_on:
+      mcp:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+    volumes:
+      - ./docs/evidence:/app/docs/evidence
+
+  web:
+    build: .
+    container_name: power-agent-web
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+    deploy:
+      resources:
+        limits: {cpus: "0.5", memory: 256M}
+    # 網頁 Demo：輸入框問一個問題，走與 CLI 相同的迴圈。Docker image 不裝 RAG 用的
+    # torch（體積大），向量檢索改走備援語料；數字仍由 MCP 工具提供，答案不變。
+    command: [".venv/bin/uvicorn", "app.web:app", "--host", "0.0.0.0", "--port", "8080"]
+    ports:
+      - "8080:8080"
+    environment:
+      - MCP_URL=http://mcp:8001
+      - MONGO_URI=mongodb://mongo:27017/power_agent
+      - QDRANT_URL=http://qdrant:6333
+      # 網頁 Demo 無人值守：block 模式，危險工具請求直接擋下回 422，
+      # 不進迴圈、不等人工確認（否則會卡住 server 的 worker）。
+      - GUARD_MODE=block
+      - LLM_API_KEY=${LLM_API_KEY:-}
+      - LLM_BASE_URL=${LLM_BASE_URL:-}
+      - LLM_MODEL=${LLM_MODEL:-}
+      - WEB_PORT=8080
+    depends_on:
+      qdrant:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile.mcp
+    container_name: power-mcp
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+    deploy:
+      resources:
+        limits: {cpus: "0.5", memory: 256M}
+    ports:
+      - "8001:8001"
+    environment:
+      - MCP_PORT=8001
+      - MONGO_URI=mongodb://mongo:27017/power_agent
+    volumes:
+      # 掛到 server.py 實際讀的路徑 /app/mcp_server/data（唯讀）。
+      - ./mcp_server/data:/app/mcp_server/data:ro
+    healthcheck:
+      # 只測 TCP 有沒有在聽（MCP 端點不適合用 GET 測）。
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8001), timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  qdrant:
+    # 釘版 v1.21.0（Docker Hub 的 tag 有 v 前綴；與 qdrant-client==1.21.0 對應）。
+    image: qdrant/qdrant:v1.21.0
+    container_name: power-rag-qdrant
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+    deploy:
+      resources:
+        limits: {cpus: "1", memory: 1G}
+    ports:
+      # REST 對外；gRPC 只開給本機（開發除錯用），正式環境不要對外開 6334。
+      - "6333:6333"
+      - "127.0.0.1:6334:6334"
+    volumes:
+      # 資料目錄掛 named volume。
+      - qdrant-data:/qdrant/storage
+    healthcheck:
+      # Qdrant 內建健康端點 /healthz；image 是 debian slim，沒有 wget/curl，
+      # 用 bash 內建 /dev/tcp 送 GET，檢查回 200。
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333 && printf \"GET /healthz HTTP/1.0\\r\\n\\r\\n\" >&3 && grep -q \"200\" <&3'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  mongo:
+    image: mongo:7
+    container_name: power-agent-mongo
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+    deploy:
+      resources:
+        limits: {cpus: "1", memory: 512M}
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')", "--quiet"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  qdrant-data:
+  mongo-data:

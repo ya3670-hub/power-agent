@@ -1,0 +1,50 @@
+[project]
+name = "power-agent"
+version = "0.1.0"
+description = "台電供電變化歸因助手：數字拆解、機組變動排名、停機排程與精選大事記，回答某一天備轉為什麼這麼低。"
+requires-python = ">=3.11"
+dependencies = [
+    "fastmcp",
+    "qdrant-client==1.21.0",
+    "tokenizers==0.22.1",
+    "pymongo",
+    "openai>=3.76.1",
+    "python-dotenv>=1.2.5",
+    "fastapi>=0.170.1",
+    "uvicorn[standard]>=0.58.0",
+    "mcp>=2.4.1",
+]
+
+# RAG 用的多語 embedding（CPU 版 torch + sentence-transformers）：
+# 體積大、依平台而異，不放主依賴；本機完整 RAG 用 `uv sync --extra rag` 裝。
+# Docker 與 CI 不裝（沒裝時 RAG 拋錯、改走備援語料，評估仍為 10/10）。
+[project.optional-dependencies]
+rag = [
+    "torch",
+    "sentence-transformers",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.uv]
+package = false
+
+# torch 只從 CPU 專用 index 抓（PyPI 預設是 CUDA 版，體積暴增）。
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }

@@ -1,0 +1,53 @@
+name: CI
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+      # setup-uv 目前版 v10.4.2（只有完整版號 tag，沒有 v10 這種大版號 tag）。
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          python-version: "3.11"
+          version: latest-known
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Compile check
+        run: find . -path ./.venv -prune -o -name '*.py' -print | xargs uv run python -m py_compile
+      - name: Lint
+        run: uv run ruff check .
+      - name: Tests
+        run: uv run pytest -q
+      - name: Eval (accuracy must stay at the backup-corpus baseline, 14/20)
+        # CI 不裝 rag extra、沒有 Qdrant，RAG 走備援語料路徑，基線是 14/20
+        #（見 docs/EVAL.md「備援語料路徑」；Qdrant 路徑基線 20/20 由 check_all.sh 把關）。
+        run: uv run python eval/run_eval.py --output eval/results/ci-eval.json --min-accuracy 0.70
+      - name: Validate compose file
+        run: docker compose config -q
+
+  security:
+    # 掃描 image 漏洞：建置後立刻掃，不等測試跑完。
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4
+      - name: Build image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7
+        with:
+          context: .
+          load: true
+          push: false
+          tags: power-agent:ci
+      - name: Trivy 掃描（有可修補的 CRITICAL 漏洞就失敗）
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          image-ref: power-agent:ci
+          version: v0.75.0
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"

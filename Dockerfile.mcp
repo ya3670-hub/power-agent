@@ -1,0 +1,29 @@
+# 建置階段：有 uv，負責裝套件；執行階段不帶 uv。
+FROM ghcr.io/astral-sh/uv:python3.11-bookworm-slim AS builder
+# 複製而非連結套件，.venv 才能整份搬到執行階段。
+ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
+WORKDIR /app
+# 先只裝相依：pyproject.toml / uv.lock 沒變就直接命中快取。
+RUN --mount=type=cache,target=/root/.cache/uv \
+    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
+    --mount=type=bind,source=uv.lock,target=uv.lock \
+    uv sync --frozen --no-dev --python /usr/local/bin/python
+# 再放程式碼：改程式只會重跑這一層。
+# 用同一份 pyproject.toml（內含 fastmcp、qdrant-client、pymongo），保持簡單；
+# 之後可再拆成 MCP 專用的輕量清單。
+COPY mcp_server ./mcp_server
+COPY db ./db
+
+# 執行階段：乾淨的 slim，不帶 uv 與快取；以非 root 使用者執行。
+FROM python:3.11-slim
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1
+# 不用 root 跑：建專用使用者並把 /app 交給它。
+RUN useradd -m appuser
+COPY --from=builder --chown=appuser:appuser /app /app
+USER appuser
+EXPOSE 8001
+# 只測 TCP 有沒有在聽（MCP 端點不適合用 GET 測；與 compose 的 mcp healthcheck 相同）。
+HEALTHCHECK CMD python -c "import socket; socket.create_connection(('127.0.0.1', 8001), timeout=2)"
+# 跑起自建 MCP server（streamable-http，0.0.0.0:8001，見 mcp_server/server.py）。
+CMD [".venv/bin/python", "-m", "mcp_server.server"]

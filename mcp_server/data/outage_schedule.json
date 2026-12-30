@@ -1,0 +1,1257 @@
+{
+  "title": "台電未來兩年機組大修停機排程",
+  "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）",
+  "download_url": "https://service.taipower.com.tw/data/opendata/apply/file/d006008/001.csv",
+  "raw_file": "db/raw/d006008.csv",
+  "coverage": "年度只有 2026 與 2027（今、明兩年），每半年更新（6 月、12 月）；排程是「暫定」，會滾動調整。",
+  "limits": [
+    "2025 年內開始、2025 年內結束的短期大修看不見；只有橫跨到 2026 年的長期停機才會出現（例如立霧水力 2025-07-01 至 2026-07-31 取水發電修復工程）。",
+    "排程表只列計畫性停機，故障跳機不在這裡。",
+    "一列是一部機組的一個部件（備註 GT／ST），同一機組可能佔多列；查某日命中數是列數，不是不同機組數（例如 2026-01-04 命中 16 列、9 台不同機組）。",
+    "來源有一列日期疑似有誤（台中#8：2027-12-20..2027-02-23，結束早於開始），照原文保留並在該列備註標註，不自行改寫；該列不會命中任何日期。"
+  ],
+  "records": [
+    {
+      "unit": "立霧",
+      "fuel": "水力",
+      "year": 2026,
+      "start_date": "2025-07-01",
+      "end_date": "2026-07-31",
+      "note": "取水發電修復工程",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#1",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2025-10-01",
+      "end_date": "2026-02-14",
+      "note": "GT11",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "觀一#2",
+      "fuel": "水力",
+      "year": 2026,
+      "start_date": "2025-10-03",
+      "end_date": "2026-06-19",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "明潭#5",
+      "fuel": "水力",
+      "year": 2026,
+      "start_date": "2025-10-21",
+      "end_date": "2026-05-17",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "林口#2",
+      "fuel": "燃煤",
+      "year": 2026,
+      "start_date": "2025-10-31",
+      "end_date": "2026-02-16",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "興達CC#3",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2025-11-01",
+      "end_date": "2026-02-05",
+      "note": "GT31",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "興達CC#3",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2025-11-01",
+      "end_date": "2026-02-06",
+      "note": "GT32",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "興達CC#3",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2025-11-01",
+      "end_date": "2026-02-11",
+      "note": "GT33",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "興達CC#3",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2025-11-28",
+      "end_date": "2026-01-29",
+      "note": "ST3",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#8",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2025-11-30",
+      "end_date": "2026-03-04",
+      "note": "GT81",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#8",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2025-11-30",
+      "end_date": "2026-03-28",
+      "note": "ST8",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#8",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2025-12-10",
+      "end_date": "2026-03-14",
+      "note": "GT82",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#1",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2025-12-11",
+      "end_date": "2026-02-28",
+      "note": "GT12",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#1",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2025-12-11",
+      "end_date": "2026-02-05",
+      "note": "ST1",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "台中#4",
+      "fuel": "燃煤",
+      "year": 2026,
+      "start_date": "2025-12-20",
+      "end_date": "2026-02-08",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大林#1",
+      "fuel": "燃煤",
+      "year": 2026,
+      "start_date": "2025-12-30",
+      "end_date": "2026-04-01",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "南部#1",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-01-18",
+      "end_date": "2026-04-17",
+      "note": "GT11",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "石門#1",
+      "fuel": "水力",
+      "year": 2026,
+      "start_date": "2026-01-20",
+      "end_date": "2026-04-24",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "台中#8",
+      "fuel": "燃煤",
+      "year": 2026,
+      "start_date": "2026-02-02",
+      "end_date": "2026-03-29",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "南部#1",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-02-15",
+      "end_date": "2026-05-04",
+      "note": "GT12",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "南部#1",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-02-15",
+      "end_date": "2026-04-09",
+      "note": "ST1",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "松林#1",
+      "fuel": "水力",
+      "year": 2026,
+      "start_date": "2026-02-23",
+      "end_date": "2026-04-23",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "天輪#2",
+      "fuel": "水力",
+      "year": 2026,
+      "start_date": "2026-03-02",
+      "end_date": "2026-03-25",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "清水#3",
+      "fuel": "水力",
+      "year": 2026,
+      "start_date": "2026-03-02",
+      "end_date": "2026-03-25",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "台中GAS#4",
+      "fuel": "燃油",
+      "year": 2026,
+      "start_date": "2026-03-07",
+      "end_date": "2026-05-31",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "通霄#3",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-03-11",
+      "end_date": "2026-04-11",
+      "note": "GT31",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "通霄#3",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-03-15",
+      "end_date": "2026-04-15",
+      "note": "GT32",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "通霄#3",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-03-15",
+      "end_date": "2026-04-11",
+      "note": "ST3",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "興達CC#4",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-03-21",
+      "end_date": "2027-06-30",
+      "note": "GT41",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "興達CC#4",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-03-21",
+      "end_date": "2027-07-02",
+      "note": "GT42",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "興達CC#4",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-03-21",
+      "end_date": "2027-07-04",
+      "note": "GT43",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "台中#6",
+      "fuel": "燃煤",
+      "year": 2026,
+      "start_date": "2026-03-26",
+      "end_date": "2026-06-15",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大林#6",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-03-28",
+      "end_date": "2026-06-05",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "興達CC#4",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-04-17",
+      "end_date": "2026-06-18",
+      "note": "ST4",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "天埤#2",
+      "fuel": "水力",
+      "year": 2026,
+      "start_date": "2026-04-28",
+      "end_date": "2026-06-01",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "通霄#1",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-04-29",
+      "end_date": "2026-06-24",
+      "note": "GT11",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "通霄#1",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-04-29",
+      "end_date": "2026-06-24",
+      "note": "GT12",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "通霄#1",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-04-29",
+      "end_date": "2026-06-21",
+      "note": "ST1",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "水簾",
+      "fuel": "水力",
+      "year": 2026,
+      "start_date": "2026-05-04",
+      "end_date": "2026-07-15",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "天埤#4",
+      "fuel": "水力",
+      "year": 2026,
+      "start_date": "2026-06-02",
+      "end_date": "2026-07-06",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "六龜#1",
+      "fuel": "水力",
+      "year": 2026,
+      "start_date": "2026-07-01",
+      "end_date": "2026-08-18",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#3",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-09-01",
+      "end_date": "2026-11-16",
+      "note": "GT32",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#3",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-09-05",
+      "end_date": "2026-11-15",
+      "note": "GT31",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "北山",
+      "fuel": "水力",
+      "year": 2026,
+      "start_date": "2026-09-07",
+      "end_date": "2026-11-08",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#3",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-09-19",
+      "end_date": "2026-10-19",
+      "note": "ST3",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "通霄#6",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-09-21",
+      "end_date": "2026-12-07",
+      "note": "GT62",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "通霄#6",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-09-24",
+      "end_date": "2026-12-08",
+      "note": "GT61",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "通霄#6",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-09-24",
+      "end_date": "2026-12-07",
+      "note": "ST6",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "卓蘭#1",
+      "fuel": "水力",
+      "year": 2026,
+      "start_date": "2026-10-01",
+      "end_date": "2026-12-25",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "天輪#1",
+      "fuel": "水力",
+      "year": 2026,
+      "start_date": "2026-10-01",
+      "end_date": "2026-12-09",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "觀一#3",
+      "fuel": "水力",
+      "year": 2026,
+      "start_date": "2026-10-01",
+      "end_date": "2027-06-16",
+      "note": "大修及線圈更新",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "觀一#3",
+      "fuel": "水力",
+      "year": 2027,
+      "start_date": "2026-10-01",
+      "end_date": "2027-06-16",
+      "note": "大修及轉子磁極、定子線圈更新",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "銅門#3",
+      "fuel": "水力",
+      "year": 2026,
+      "start_date": "2026-10-01",
+      "end_date": "2026-10-23",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "青山#2",
+      "fuel": "水力",
+      "year": 2026,
+      "start_date": "2026-10-01",
+      "end_date": "2027-01-30",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "青山#2",
+      "fuel": "水力",
+      "year": 2027,
+      "start_date": "2026-10-01",
+      "end_date": "2027-01-30",
+      "note": "大修",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "南部#4",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-10-09",
+      "end_date": "2026-12-22",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "協和#3",
+      "fuel": "燃油",
+      "year": 2026,
+      "start_date": "2026-10-17",
+      "end_date": "2026-12-30",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#9",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-10-21",
+      "end_date": "2027-01-18",
+      "note": "GT91",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#9",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-10-21",
+      "end_date": "2027-02-12",
+      "note": "ST9",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#9",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2026-10-21",
+      "end_date": "2027-01-18",
+      "note": "GT91",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#9",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2026-10-21",
+      "end_date": "2027-02-12",
+      "note": "ST9",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "銅門#1",
+      "fuel": "水力",
+      "year": 2026,
+      "start_date": "2026-10-26",
+      "end_date": "2026-11-17",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#9",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-10-31",
+      "end_date": "2027-01-28",
+      "note": "GT92",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#9",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2026-10-31",
+      "end_date": "2027-01-28",
+      "note": "GT92",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "台中#7",
+      "fuel": "燃煤",
+      "year": 2026,
+      "start_date": "2026-11-01",
+      "end_date": "2027-01-21",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "台中#7",
+      "fuel": "燃煤",
+      "year": 2027,
+      "start_date": "2026-11-01",
+      "end_date": "2027-01-21",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "明潭#4",
+      "fuel": "水力",
+      "year": 2026,
+      "start_date": "2026-11-14",
+      "end_date": "2027-04-18",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "明潭#4",
+      "fuel": "水力",
+      "year": 2027,
+      "start_date": "2026-11-14",
+      "end_date": "2027-04-18",
+      "note": "大修",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "銅門#2",
+      "fuel": "水力",
+      "year": 2026,
+      "start_date": "2026-11-18",
+      "end_date": "2026-12-10",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "林口#3",
+      "fuel": "燃煤",
+      "year": 2026,
+      "start_date": "2026-11-30",
+      "end_date": "2027-03-02",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "林口#3",
+      "fuel": "燃煤",
+      "year": 2027,
+      "start_date": "2026-11-30",
+      "end_date": "2027-03-02",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "通霄#2",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-12-01",
+      "end_date": "2027-01-25",
+      "note": "GT21",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "通霄#2",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2026-12-01",
+      "end_date": "2027-01-25",
+      "note": "GT21",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "通霄#2",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-12-04",
+      "end_date": "2027-01-28",
+      "note": "GT22",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "通霄#2",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-12-04",
+      "end_date": "2027-01-25",
+      "note": "ST2",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "通霄#2",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2026-12-04",
+      "end_date": "2027-01-28",
+      "note": "GT22",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "通霄#2",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2026-12-04",
+      "end_date": "2027-01-25",
+      "note": "ST2",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大林#2",
+      "fuel": "燃煤",
+      "year": 2026,
+      "start_date": "2026-12-09",
+      "end_date": "2027-03-11",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大林#2",
+      "fuel": "燃煤",
+      "year": 2027,
+      "start_date": "2026-12-09",
+      "end_date": "2027-03-11",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#2",
+      "fuel": "燃氣",
+      "year": 2026,
+      "start_date": "2026-12-23",
+      "end_date": "2027-03-12",
+      "note": "GT22",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#2",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2026-12-23",
+      "end_date": "2027-03-12",
+      "note": "GT22",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#6",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-01-16",
+      "end_date": "2027-04-11",
+      "note": "GT61",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "台中#9",
+      "fuel": "燃煤",
+      "year": 2027,
+      "start_date": "2027-01-18",
+      "end_date": "2027-04-14",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#6",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-01-22",
+      "end_date": "2027-04-17",
+      "note": "GT62",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "萬大#1",
+      "fuel": "水力",
+      "year": 2027,
+      "start_date": "2027-02-11",
+      "end_date": "2027-03-17",
+      "note": "大修",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "萬大#2",
+      "fuel": "水力",
+      "year": 2027,
+      "start_date": "2027-02-11",
+      "end_date": "2027-05-14",
+      "note": "大修",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#6",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-02-13",
+      "end_date": "2027-03-28",
+      "note": "ST6",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "圓山#1",
+      "fuel": "水力",
+      "year": 2027,
+      "start_date": "2027-02-17",
+      "end_date": "2027-03-24",
+      "note": "大修",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "龍澗#1",
+      "fuel": "水力",
+      "year": 2027,
+      "start_date": "2027-02-17",
+      "end_date": "2027-03-09",
+      "note": "大修",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "通霄#3",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-02-28",
+      "end_date": "2027-04-25",
+      "note": "GT31",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "后里#1",
+      "fuel": "水力",
+      "year": 2027,
+      "start_date": "2027-03-01",
+      "end_date": "2027-03-19",
+      "note": "大修",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "林口#1",
+      "fuel": "燃煤",
+      "year": 2027,
+      "start_date": "2027-03-03",
+      "end_date": "2027-05-29",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "通霄#3",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-03-03",
+      "end_date": "2027-04-28",
+      "note": "GT32",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "通霄#3",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-03-03",
+      "end_date": "2027-04-25",
+      "note": "ST3",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "龍澗#2",
+      "fuel": "水力",
+      "year": 2027,
+      "start_date": "2027-03-10",
+      "end_date": "2027-03-30",
+      "note": "大修",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "南部#3",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-03-13",
+      "end_date": "2027-06-12",
+      "note": "GT31",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "南部#3",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-03-18",
+      "end_date": "2027-06-17",
+      "note": "GT32",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "南部#3",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-03-18",
+      "end_date": "2027-05-22",
+      "note": "ST3",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "天埤#1",
+      "fuel": "水力",
+      "year": 2027,
+      "start_date": "2027-03-25",
+      "end_date": "2027-04-27",
+      "note": "大修",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#7",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-03-28",
+      "end_date": "2027-05-27",
+      "note": "GT71",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#7",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-04-03",
+      "end_date": "2027-06-02",
+      "note": "GT72",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#7",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-04-03",
+      "end_date": "2027-05-26",
+      "note": "ST7",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "立霧#1",
+      "fuel": "水力",
+      "year": 2027,
+      "start_date": "2027-04-07",
+      "end_date": "2027-10-13",
+      "note": "大修及定子線圈更新",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "台中#10",
+      "fuel": "燃煤",
+      "year": 2027,
+      "start_date": "2027-04-10",
+      "end_date": "2027-05-30",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#4",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-04-22",
+      "end_date": "2027-06-17",
+      "note": "GT42",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "后里#2",
+      "fuel": "水力",
+      "year": 2027,
+      "start_date": "2027-04-25",
+      "end_date": "2027-05-13",
+      "note": "大修",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#4",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-04-26",
+      "end_date": "2027-06-21",
+      "note": "GT41",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#4",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-04-26",
+      "end_date": "2027-06-09",
+      "note": "ST4",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "天埤#3",
+      "fuel": "水力",
+      "year": 2027,
+      "start_date": "2027-04-28",
+      "end_date": "2027-05-19",
+      "note": "大修",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "台中#3",
+      "fuel": "燃煤",
+      "year": 2027,
+      "start_date": "2027-07-15",
+      "end_date": "2027-08-28",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "台中#4",
+      "fuel": "燃煤",
+      "year": 2027,
+      "start_date": "2027-08-29",
+      "end_date": "2027-10-29",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#2",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-09-11",
+      "end_date": "2027-11-28",
+      "note": "GT23",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#2",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-09-11",
+      "end_date": "2027-12-17",
+      "note": "ST2",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#2",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-09-27",
+      "end_date": "2027-10-27",
+      "note": "GT22",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#2",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-10-01",
+      "end_date": "2027-12-17",
+      "note": "GT21",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "天輪#4",
+      "fuel": "水力",
+      "year": 2027,
+      "start_date": "2027-10-01",
+      "end_date": "2027-12-09",
+      "note": "大修",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "桂山#1",
+      "fuel": "水力",
+      "year": 2027,
+      "start_date": "2027-10-01",
+      "end_date": "2027-11-13",
+      "note": "大修",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "青山#3",
+      "fuel": "水力",
+      "year": 2027,
+      "start_date": "2027-10-01",
+      "end_date": "2028-02-04",
+      "note": "大修",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "協和#4",
+      "fuel": "燃油",
+      "year": 2027,
+      "start_date": "2027-10-02",
+      "end_date": "2027-11-30",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "興達新#1",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-10-15",
+      "end_date": "2028-01-17",
+      "note": "GT11",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "興達新#1",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-10-15",
+      "end_date": "2028-02-11",
+      "note": "ST1",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "明潭#1",
+      "fuel": "水力",
+      "year": 2027,
+      "start_date": "2027-10-21",
+      "end_date": "2028-06-23",
+      "note": "大修及定子線圈更新",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "興達新#1",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-10-22",
+      "end_date": "2028-01-24",
+      "note": "GT12",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "溪口",
+      "fuel": "水力",
+      "year": 2027,
+      "start_date": "2027-10-27",
+      "end_date": "2027-11-27",
+      "note": "大修",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "台中#5",
+      "fuel": "燃煤",
+      "year": 2027,
+      "start_date": "2027-10-30",
+      "end_date": "2027-12-19",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "通霄#1",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-11-01",
+      "end_date": "2027-12-01",
+      "note": "GT11",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "通霄#1",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-11-04",
+      "end_date": "2027-12-04",
+      "note": "GT12",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "通霄#1",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-11-04",
+      "end_date": "2027-12-01",
+      "note": "ST1",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "觀二#1",
+      "fuel": "水力",
+      "year": 2027,
+      "start_date": "2027-11-13",
+      "end_date": "2028-01-16",
+      "note": "大修",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "烏來#1",
+      "fuel": "水力",
+      "year": 2027,
+      "start_date": "2027-11-14",
+      "end_date": "2028-01-10",
+      "note": "大修",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "鉅工#2",
+      "fuel": "水力",
+      "year": 2027,
+      "start_date": "2027-11-15",
+      "end_date": "2028-01-10",
+      "note": "大修",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "台中GT#3",
+      "fuel": "燃油",
+      "year": 2027,
+      "start_date": "2027-12-01",
+      "end_date": "2028-02-28",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#5",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-12-11",
+      "end_date": "2028-03-04",
+      "note": "GT52",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大林#1",
+      "fuel": "燃煤",
+      "year": 2027,
+      "start_date": "2027-12-12",
+      "end_date": "2028-03-13",
+      "note": "",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "碧海",
+      "fuel": "水力",
+      "year": 2027,
+      "start_date": "2027-12-13",
+      "end_date": "2028-01-11",
+      "note": "大修",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#5",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-12-15",
+      "end_date": "2028-03-08",
+      "note": "GT51",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "大潭#5",
+      "fuel": "燃氣",
+      "year": 2027,
+      "start_date": "2027-12-15",
+      "end_date": "2028-01-13",
+      "note": "ST5",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    },
+    {
+      "unit": "台中#8",
+      "fuel": "燃煤",
+      "year": 2027,
+      "start_date": "2027-12-20",
+      "end_date": "2027-02-23",
+      "note": "來源日期疑似有誤（結束早於開始），照原文保留。",
+      "source": "台電公開資料 d006008/001.csv（data.gov.tw dataset 35393）"
+    }
+  ]
+}
