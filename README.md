@@ -167,7 +167,7 @@ pyproject.toml    套件清單（uv）；uv.lock 鎖定版本；.python-version 
 - 資料：每日紀錄 699 天（2025-01-01 至 2026-11-30），日尖峰燈號綠燈 664 天、黃燈 35 天；每單位發電量 13,892 列（2026-06-01..08-31）、停機排程 138 列。
 - MongoDB 已接線：每日電力紀錄與執行日誌寫進 MongoDB（mongo:7），MCP 工具先讀 MongoDB，讀不到改讀 JSON 檔案。
 - 向量庫：Qdrant server 跑在 6333（REST），app 透過 QDRANT_URL 連它；索引資料在 qdrant-data volume。
-- 網頁 Demo：`uv run uvicorn app.web:app --host 127.0.0.1 --port 8080` 開 http://127.0.0.1:8080（Docker 用 http://localhost:8080），輸入框問一個問題走完整流程，顯示答案、執行軌跡與驗證結果。儀表板在 /dashboard：最新供電數字、燈號分布、備轉趨勢圖、問答統計與系統狀態，數字從 MongoDB 與評估結果檔即時讀出。Docker image 不裝 RAG 用的 torch，向量檢索改走備援語料；數字仍由 MCP 工具提供，答案不變。
+- 網頁 Demo：`uv run uvicorn app.web:app --host 127.0.0.1 --port 8080` 開 http://127.0.0.1:8080 （Docker 用 http://localhost:8080 ），輸入框問一個問題走完整流程，顯示答案、執行軌跡與驗證結果。儀表板在 /dashboard：最新供電數字、燈號分布、備轉趨勢圖、問答統計與系統狀態，數字從 MongoDB 與評估結果檔即時讀出。Docker image 不裝 RAG 用的 torch，向量檢索改走備援語料；數字仍由 MCP 工具提供，答案不變。
 - 評估集 v2.0（20 題歸因案例），確定性基線 20/20（數字層 20/20、原因層 20/20、全域 20/20，紅隊 3/3）；測試 172/172。
 - LLM 已接線：`agent/router.py` 用 OpenAI 相容端點接 LLM（Gemini：Google AI Studio 金鑰 + `https://generativelanguage.googleapis.com/v1beta/openai/`；金鑰、端點、模型寫在 `.env` 的 `LLM_API_KEY`、`LLM_BASE_URL`、`LLM_MODEL`），沒設金鑰時走確定性路由，LLM 失敗時自動改走確定性路由。S3 程序見 `docs/EVAL.md`。
 
