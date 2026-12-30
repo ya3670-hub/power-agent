@@ -34,7 +34,7 @@ docker compose up
 | qdrant | Qdrant 向量庫 server | 6333（REST；gRPC 6334 只開給本機） |
 | mongo | MongoDB 7，存每日電力紀錄 | 27017 |
 
-`docker compose up` 會等 mongo、mcp、qdrant 都 healthy 才啟動 app；web 等 qdrant、mongo healthy 才啟動。網頁開 http://localhost:8080。資料放在 named volume（`qdrant-data`、`mongo-data`），`docker compose down` 不會刪資料，`down -v` 才會刪，慎用。金鑰從 `.env` 讀（複製 `.env.example` 成 `.env`）。驗證方式：`docker compose up --build`，看 app 印出 Demo 答案、其餘四個服務 healthy、網頁開得了。
+`docker compose up` 會等 mongo、mcp、qdrant 都 healthy 才啟動 app；web 等 qdrant、mongo healthy 才啟動。網頁開 http://localhost:8080。 資料放在 named volume（`qdrant-data`、`mongo-data`），`docker compose down` 不會刪資料，`down -v` 才會刪，慎用。金鑰從 `.env` 讀（複製 `.env.example` 成 `.env`）。驗證方式：`docker compose up --build`，看 app 印出 Demo 答案、其餘四個服務 healthy、網頁開得了。
 
 本機跑法（不用 Docker，用 uv）。先裝 uv（macOS：`curl -LsSf https://astral.sh/uv/install.sh | sh`，裝完重開終端機），本機跑之前先 `docker compose up -d qdrant` 把向量庫跑起來，再跑 ingest／評估／測試：
 
