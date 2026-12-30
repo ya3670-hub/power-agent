@@ -5,3 +5,4 @@ eval/results/*.json
 !eval/results/.gitkeep
 db/raw/
 state/
+.DS_Store

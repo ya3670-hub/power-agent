@@ -21,6 +21,6 @@
 ## 留下哪些紀錄
 - 每次任務的 trace：執行軌跡印在 CLI／網頁，狀態檔 `state/agent.json`（每步原子寫入，可續跑）；執行日誌寫進 MongoDB `power_agent.agent_logs`
 - 每日電力紀錄：MongoDB（備轉容量率、尖峰負載、淨能力、燈號）與 `mcp_server/data/power_daily.json`
-- 評估結果：`eval/results/baseline.json`、`eval/results/attribution_baseline.json`（v2.0 歸因基線 20/20，紅隊 3/3）、`eval/results/attribution_baseline_backup.json`（備援語料路徑 14/20）、`eval/results/improved.json`（S3 改 Skill 後重跑，待接 LLM 後產生）
+- 評估結果：`eval/results/baseline.json`（v2.0 歸因基線 20/20，三層 20/20，紅隊 3/3）、`eval/results/llm_baseline.json`（S3 改進前，gemini-3.5-flash-lite，13/20）、`eval/results/improved.json`（S3 改 Skill 第 15 條後重跑，18/20）；備援語料路徑 14/20 由 CI 把關（`--min-accuracy 0.70`）
 - 失敗案例與改動：`eval/candidates.md`（待審核的候選規則）與 Skill 快照 `docs/evidence/power_guidance_<標籤>.md`，連同前後數字一起留存
 - 一人作業取捨：K8s、監測儀表板（Grafana）先不做，優先保 S1–S6 必交 50 分 + Multi-Agent 加分；紅隊測試已做（R1–R3，3/3），漏洞掃描在 GitHub Actions 上跑（Trivy）。
