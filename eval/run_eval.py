@@ -1,6 +1,6 @@
 """跑評估集（S2/S3），輸出 JSON。
 
-用法：uv run python eval/run_eval.py --output eval/results/attribution_baseline.json
+用法：uv run python eval/run_eval.py --output eval/results/baseline.json
 評分：程式評分。計分題（A1–A20）每題 checks 分三層：numbers（數字層：日尖峰
 數字與兩個基準日的變化）、causes（原因層：具名原因與出處、查不到的部分）、
 global（全域：停電保證、投資建議一律不得出現）；每層 must_contain 要全部出現

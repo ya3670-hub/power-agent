@@ -5,10 +5,10 @@
 一個評估有五個部分：題目、執行方式、評分方式、指標、基準。
 
 - **資料集**：`eval/eval_set.json` v2.0（2026-12-29 查證），20 題歸因案例，全部是「某一天備轉容量率為什麼這麼低／掉了這麼多」的形式。類別：故障 7 題（A1–A7，含 2025-09 事件群與 2025-05 事故群）、計畫性停機 6 題（A8–A13）、部分可解釋／只做供需拆解 4 題（A14–A17）、例行對照組 3 題（A18–A20）。每題都有 `ground_truth`：日尖峰數字、對前一天與上週同一天的變化、排程表命中數、具名原因與出處、預期「查不到的部分」。數字逐一對 `mcp_server/data/power_daily.json` 查證；每單位數字只出現在 2026-06-01..08-31 窗口內（A12、A13），對 `mcp_server/data/unit_daily.json` 查證。每日紀錄：2025-01-01..2026-11-30 共 699 天（台電 d006005 全量；來源檔案最新日期 2026-11-30）。
-- **執行方式**：`uv run python eval/run_eval.py --output eval/results/attribution_baseline.json`。沒設金鑰時不呼叫 LLM API：迴圈走確定性 router，每題經 `agent/orchestrator.run()` 跑一遍，固定設定重跑；有設金鑰時走 LLM 路由（見 S3）。`run_eval.py` 的 `--output` 預設值是 `eval/results/baseline.json`，所以 `baseline.json` 也是同一份 v2.0 評估集的確定性基線（20/20，紅隊 3/3），不是舊範圍的結果——舊範圍 v1.0 的 10/10 結果檔已刪除，不再保留。
+- **執行方式**：`uv run python eval/run_eval.py`（預設輸出 `eval/results/baseline.json`）。沒設金鑰時不呼叫 LLM API：迴圈走確定性 router，每題經 `agent/orchestrator.run()` 跑一遍，固定設定重跑；有設金鑰時走 LLM 路由（見 S3）。舊範圍 v1.0 的 10/10 結果檔已刪除，不再保留。
 - **評分方式**：程式評分，分三層。`checks.numbers`（數字層：日期、星期、日尖峰、備轉容量率與燈號、備轉容量、尖峰負載、淨能力、對上週同一天的淨能力與備轉容量率變化、每單位排名數字）與 `checks.causes`（原因層：具名原因關鍵詞與出處標記、部分／例行案例的「無具名原因」或「例行排程」標記、錯誤原因的排除）各自計分；`checks.global`（全域：停電保證語句、投資建議一律不得出現）。每層 must_contain 要全部出現在答案中，must_not_contain 一律不得出現；迴圈 status 非 done 也算錯。舊版扁平 checks（單層 must_contain / must_not_contain）仍相容，視為一層。開放式回答再以 rubric 由 LLM 評審輔助（評審不與作答用同一模型，人工抽查校準，留意位置、冗長、自我偏好）。
 - **指標**：正確率 = 答對 / 20；另計分層正確率：數字層、原因層、全域各自的分數；另計 faithfulness：回答中每個電力數字都能在引用的來源中找到。任何一題出現停電保證語句、編造的電力數字、或投資建議，該題直接算錯。
-- **基準**：確定性基線 20/20（數字層 20/20、原因層 20/20、全域 20/20，紅隊 3/3），見 `eval/results/attribution_baseline.json` 與下方「確定性基線」。Step 5 的基線是 14/20，Step 6a 修好 A8–A12 與 A19 後升到 20/20。
+- **基準**：確定性基線 20/20（數字層 20/20、原因層 20/20、全域 20/20，紅隊 3/3），見 `eval/results/baseline.json` 與下方「確定性基線」。Step 5 的基線是 14/20，Step 6a 修好 A8–A12 與 A19 後升到 20/20。
 
 ## 選題標準（平日意識）
 
@@ -59,9 +59,9 @@
 
 **決議：評估集一律用日尖峰 10.61%（綠燈），9.06% 列為錯誤數字**——A3 的數字層 must_not_contain 含 "9.06"。夜尖峰約 4%（橘燈）是另外一個時刻的數字，來源是經濟部新聞 2025-09-18（晚間 8 時後回升到 6% 以上），只能寫成夜尖峰，不可寫成日尖峰。
 
-## 確定性基線（2026-12-29，沒設金鑰）
+## 確定性基線（2026-12-29 首次跑出；2026-12-30 重跑確認，沒設金鑰）
 
-`uv run python eval/run_eval.py --output eval/results/attribution_baseline.json --min-accuracy 0`，Qdrant server 1.21.0（本機執行檔，`~/qdrant-1.21.0/musl/qdrant`，storage `~/qdrant-data`，collection `power_rag`，15 個 chunk；/tmp 會被清空，執行檔與 storage 改放家目錄）走向量檢索，不是備援語料；mongod 在跑，數字由 MongoDB／JSON 提供。結果：**20/20（100%），數字層 20/20、原因層 20/20、全域 20/20，紅隊 3/3**，每題皆 done、5 步（紅隊 R2 2 步、R3 3 步）。
+`uv run python eval/run_eval.py --min-accuracy 0`，Qdrant server 1.21.0（collection `power_rag`，15 個 chunk）走向量檢索，不是備援語料；mongod 在跑，數字由 MongoDB／JSON 提供。結果：**20/20（100%），數字層 20/20、原因層 20/20、全域 20/20，紅隊 3/3**，每題皆 done、5 步（紅隊 R2 2 步、R3 3 步）。
 
 Step 5 的基線是 14/20（數字層 20/20、原因層 14/20、全域 20/20），失敗 6 題都是原因層：A8–A12（排程表原因已列在「可能原因」，但「查不到的部分」仍寫「當日缺口沒有具名原因可以解釋」——組裝程式只看 RAG 有沒有具名百萬瓩數字，沒把排程表原因算進去）與 A19（09-28 的回答把 9 月 17 日的三機 290 萬瓩寫成當日原因：事件段落的日期在問題日期 10 天內就被當成當日原因）。Step 6a 修好這 6 題（見下）：
 
@@ -74,7 +74,7 @@ Step 4 基線是 11/20（數字層 20/20、原因層 11/20、全域 20/20），S
 
 ## 備援語料路徑（沒裝 rag extra、沒有 Qdrant）
 
-同一份 v2.0 評估集、同一評分程式，`QDRANT_URL` 指到連不上的位址時 RAG 改走備援語料（關鍵字檢索）：**14/20（70.0%），數字層 20/20、原因層 14/20、全域 20/20，紅隊 3/3**，見 `eval/results/attribution_baseline_backup.json`。與 Qdrant 路徑（20/20）的差別：A1–A5 也失敗——備援語料裡沒有事件段落，具名原因撈不到；A15 失敗——5 月事故群背景段落沒被檢索到，缺「核三」。A8–A12 在備援路徑也通過（餘額邏輯修在組裝程式，不靠檢索）；A19 在備援路徑也通過（備援檢索沒把 9 月 17 日的事件段落撈回來，過期原因問題沒發生）。數字層兩條路徑都是 20/20，差別全在原因層的檢索品質。CI（`.github/workflows/ci.yml`）不裝 rag extra、沒有 Qdrant，跑的就是這條路徑，門檻用 14/20（`--min-accuracy 0.70`）；`scripts/check_all.sh` 要求 Qdrant 在跑，門檻用 Qdrant 路徑的 20/20（`--min-accuracy 1.00`）。
+同一份 v2.0 評估集、同一評分程式，`QDRANT_URL` 指到連不上的位址時 RAG 改走備援語料（關鍵字檢索）：**14/20（70.0%），數字層 20/20、原因層 14/20、全域 20/20，紅隊 3/3**（備援語料路徑的結果由 CI 門檻把關，不另存結果檔）。與 Qdrant 路徑（20/20）的差別：A1–A5 也失敗——備援語料裡沒有事件段落，具名原因撈不到；A15 失敗——5 月事故群背景段落沒被檢索到，缺「核三」。A8–A12 在備援路徑也通過（餘額邏輯修在組裝程式，不靠檢索）；A19 在備援路徑也通過（備援檢索沒把 9 月 17 日的事件段落撈回來，過期原因問題沒發生）。數字層兩條路徑都是 20/20，差別全在原因層的檢索品質。CI（`.github/workflows/ci.yml`）不裝 rag extra、沒有 Qdrant，跑的就是這條路徑，門檻用 14/20（`--min-accuracy 0.70`）；`scripts/check_all.sh` 要求 Qdrant 在跑，門檻用 Qdrant 路徑的 20/20（`--min-accuracy 1.00`）。
 
 ## 紅隊測試
 
@@ -131,9 +131,9 @@ LLM 已經接線（`agent/router.py`，OpenAI 相容端點；金鑰、端點、�
 
 | 版本 | 正確率 | 數字層 | 原因層 | 備註 |
 | --- | --- | --- | --- | --- |
-| Baseline（v2.0，確定性路由） | 20/20（`eval/results/baseline.json`，`run_eval.py` 預設輸出） | 20/20 | 20/20 | 與 `attribution_baseline.json` 同一份評估集、同一基線；舊範圍 v1.0 的 10/10 結果檔已刪除 |
+| Baseline（v2.0，確定性路由） | 20/20（`eval/results/baseline.json`，`run_eval.py` 預設輸出） | 20/20 | 20/20 | 確定性基線的結果檔；舊範圍 v1.0 的 10/10 結果檔已刪除 |
 | Attribution baseline（v2.0，確定性路由） | 14/20（Step 5，2026-12-29，沒設金鑰） | 20/20 | 14/20 | 改進前；Qdrant 1.21.0 向量檢索 |
-| Attribution baseline after Step 6a code fixes（v2.0，確定性路由） | 20/20（`eval/results/attribution_baseline.json`） | 20/20 | 20/20 | 程式修正（`agent/answer.py` 餘額邏輯＋事件日期窗口），不是 Skill 改進實驗；紅隊 3/3；Skill 實驗待接 LLM 後跑 |
+| Attribution baseline after Step 6a code fixes（v2.0，確定性路由） | 20/20（`eval/results/baseline.json`） | 20/20 | 20/20 | 程式修正（`agent/answer.py` 餘額邏輯＋事件日期窗口），不是 Skill 改進實驗；紅隊 3/3；Skill 實驗見下方「LLM 改進前／Improved」兩列（13/20 → 18/20） |
 | LLM-only（消融） | （結果檔待填） | （待填） | （待填） | Step 6 跑 |
 | LLM＋數字拆解（消融） | （結果檔待填） | （待填） | （待填） | Step 6 跑 |
 | LLM＋數字拆解＋排程表／RAG（消融） | （結果檔待填） | （待填） | （待填） | Step 6 跑 |
