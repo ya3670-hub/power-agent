@@ -121,7 +121,7 @@ QDRANT_URL=http://localhost:6333 uv run python -m app.main "2025-09-18 備轉為
 QDRANT_URL=http://localhost:6333 uv run uvicorn app.web:app --host 127.0.0.1 --port 8080
 ```
 
-開 http://127.0.0.1:8080（Docker：`docker compose up` 後開 http://localhost:8080），輸入框預設就是上面這題，按「問 Agent」。預期：頁面顯示答案（含 2025-09-18 日尖峰 6.11% 黃燈、具名原因 290 萬瓩、三段式結構與來源）、狀態 done、步數 5、驗證 PASS，以及執行軌跡（decompose_change → rank_unit_changes → get_outage_schedule → rag_search → verify）。截圖存到 `docs/evidence/demo-screenshot.png`。
+開 <http://127.0.0.1:8080>（Docker：`docker compose up` 後開 <http://localhost:8080>），輸入框預設就是上面這題，按「問 Agent」。預期：頁面顯示答案（含 2025-09-18 日尖峰 6.11% 黃燈、具名原因 290 萬瓩、三段式結構與來源）、狀態 done、步數 5、驗證 PASS，以及執行軌跡（decompose_change → rank_unit_changes → get_outage_schedule → rag_search → verify）。截圖存到 `docs/evidence/demo-screenshot.png`。
 
 儀表板：
 
@@ -129,7 +129,7 @@ QDRANT_URL=http://localhost:6333 uv run uvicorn app.web:app --host 127.0.0.1 --p
 QDRANT_URL=http://localhost:6333 uv run uvicorn app.web:app --host 127.0.0.1 --port 8080
 ```
 
-開 http://127.0.0.1:8080/dashboard（Docker：`docker compose up` 後開 http://localhost:8080/dashboard）。預期：最新供電是最新一筆每日紀錄（日期、備轉容量率、備轉容量、尖峰負載、燈號）；資料範圍顯示實際筆數與起訖日期；燈號分布與趨勢圖和資料一致（虛線標 10% 與 6% 門檻）；問答統計顯示累計執行次數、最近 10 次問答與工具使用次數；系統狀態顯示最新評估分數、測試函式數、Qdrant 與 MongoDB 皆為「通」。直接檢查數字來源：`curl http://127.0.0.1:8080/api/stats`，筆數、燈號分布與最新日期要和 MongoDB（`daily_records`）或 `mcp_server/data/power_daily.json` 一致。截圖存到 `docs/evidence/dashboard-screenshot.png`（在自己的電腦上開瀏覽器截圖，這台沒有瀏覽器）。
+開 <http://127.0.0.1:8080/dashboard>（Docker：`docker compose up` 後開 <http://localhost:8080/dashboard>）。預期：最新供電是最新一筆每日紀錄（日期、備轉容量率、備轉容量、尖峰負載、燈號）；資料範圍顯示實際筆數與起訖日期；燈號分布與趨勢圖和資料一致（虛線標 10% 與 6% 門檻）；問答統計顯示累計執行次數、最近 10 次問答與工具使用次數；系統狀態顯示最新評估分數、測試函式數、Qdrant 與 MongoDB 皆為「通」。直接檢查數字來源：`curl http://127.0.0.1:8080/api/stats`，筆數、燈號分布與最新日期要和 MongoDB（`daily_records`）或 `mcp_server/data/power_daily.json` 一致。截圖存到 `docs/evidence/dashboard-screenshot.png`（在自己的電腦上開瀏覽器截圖，這台沒有瀏覽器）。
 
 ## 已知限制
 

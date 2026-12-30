@@ -34,7 +34,7 @@ docker compose up
 | qdrant | Qdrant 向量庫 server | 6333（REST；gRPC 6334 只開給本機） |
 | mongo | MongoDB 7，存每日電力紀錄 | 27017 |
 
-`docker compose up` 會等 mongo、mcp、qdrant 都 healthy 才啟動 app；web 等 qdrant、mongo healthy 才啟動。網頁開 http://localhost:8080。資料放在 named volume（`qdrant-data`、`mongo-data`），`docker compose down` 不會刪資料，`down -v` 才會刪，慎用。金鑰從 `.env` 讀（複製 `.env.example` 成 `.env`）。驗證方式：`docker compose up --build`，看 app 印出 Demo 答案、其餘四個服務 healthy、網頁開得了。
+`docker compose up` 會等 mongo、mcp、qdrant 都 healthy 才啟動 app；web 等 qdrant、mongo healthy 才啟動。網頁開 <http://localhost:8080>。資料放在 named volume（`qdrant-data`、`mongo-data`），`docker compose down` 不會刪資料，`down -v` 才會刪，慎用。金鑰從 `.env` 讀（複製 `.env.example` 成 `.env`）。驗證方式：`docker compose up --build`，看 app 印出 Demo 答案、其餘四個服務 healthy、網頁開得了。
 
 本機跑法（不用 Docker，用 uv）。先裝 uv（macOS：`curl -LsSf https://astral.sh/uv/install.sh | sh`，裝完重開終端機），本機跑之前先 `docker compose up -d qdrant` 把向量庫跑起來，再跑 ingest／評估／測試：
 
@@ -63,11 +63,11 @@ uv run uvicorn app.web:app --host 127.0.0.1 --port 8080   # 開 http://127.0.0.1
 
 ### 網頁 Demo
 
-開 http://127.0.0.1:8080（本機）或 http://localhost:8080（Docker），在輸入框問一個問題，按「問 Agent」。頁面顯示答案、狀態與步數、驗證結果（PASS/FAIL），以及執行軌跡（每一步用了哪個工具、判定、結果開頭）。預設題目就是 Demo 題：「2025-09-18 備轉為什麼這麼低？」
+開 <http://127.0.0.1:8080>（本機）或 <http://localhost:8080>（Docker），在輸入框問一個問題，按「問 Agent」。頁面顯示答案、狀態與步數、驗證結果（PASS/FAIL），以及執行軌跡（每一步用了哪個工具、判定、結果開頭）。預設題目就是 Demo 題：「2025-09-18 備轉為什麼這麼低？」
 
 ### 儀表板
 
-開 http://127.0.0.1:8080/dashboard（Docker 用 http://localhost:8080/dashboard），或從問答頁點「儀表板」。顯示最新供電數字（日期、備轉容量率、備轉容量、尖峰負載、燈號）、資料範圍與燈號分布、備轉容量率趨勢圖（整段歷史，標 10% 與 6% 燈號門檻線）、問答統計（累計執行次數、最近 10 次問答、工具使用次數），以及系統狀態（最新評估分數、測試函式數、Qdrant 與 MongoDB 是否連得上）。數字由 `/api/stats` 即時讀出：每日紀錄先讀 MongoDB，連不上改讀 JSON 檔案；執行日誌只存在 MongoDB，連不上就顯示看不到，不編數字。頁面不連外部服務，離線也能開。
+開 <http://127.0.0.1:8080/dashboard>（Docker 用 <http://localhost:8080/dashboard>），或從問答頁點「儀表板」。顯示最新供電數字（日期、備轉容量率、備轉容量、尖峰負載、燈號）、資料範圍與燈號分布、備轉容量率趨勢圖（整段歷史，標 10% 與 6% 燈號門檻線）、問答統計（累計執行次數、最近 10 次問答、工具使用次數），以及系統狀態（最新評估分數、測試函式數、Qdrant 與 MongoDB 是否連得上）。數字由 `/api/stats` 即時讀出：每日紀錄先讀 MongoDB，連不上改讀 JSON 檔案；執行日誌只存在 MongoDB，連不上就顯示看不到，不編數字。頁面不連外部服務，離線也能開。
 
 ### 命令列
 
@@ -132,7 +132,7 @@ pyproject.toml    套件清單（uv）；uv.lock 鎖定版本；.python-version 
 - 資料：每日紀錄 699 天（2025-01-01 至 2026-11-30），日尖峰燈號綠燈 664 天、黃燈 35 天；每單位發電量 13,892 列（2026-06-01..08-31）、停機排程 138 列。
 - MongoDB 已接線：每日電力紀錄與執行日誌寫進 MongoDB（mongo:7），MCP 工具先讀 MongoDB，讀不到改讀 JSON 檔案。
 - 向量庫：Qdrant server 跑在 6333（REST），app 透過 QDRANT_URL 連它；索引資料在 qdrant-data volume。
-- 網頁 Demo：`uv run uvicorn app.web:app --host 127.0.0.1 --port 8080` 開 http://127.0.0.1:8080（Docker 用 http://localhost:8080），輸入框問一個問題走完整流程，顯示答案、執行軌跡與驗證結果。儀表板在 /dashboard：最新供電數字、燈號分布、備轉趨勢圖、問答統計與系統狀態，數字從 MongoDB 與評估結果檔即時讀出。Docker image 不裝 RAG 用的 torch，向量檢索改走備援語料；數字仍由 MCP 工具提供，答案不變。
+- 網頁 Demo：`uv run uvicorn app.web:app --host 127.0.0.1 --port 8080` 開 <http://127.0.0.1:8080>（Docker 用 <http://localhost:8080>），輸入框問一個問題走完整流程，顯示答案、執行軌跡與驗證結果。儀表板在 /dashboard：最新供電數字、燈號分布、備轉趨勢圖、問答統計與系統狀態，數字從 MongoDB 與評估結果檔即時讀出。Docker image 不裝 RAG 用的 torch，向量檢索改走備援語料；數字仍由 MCP 工具提供，答案不變。
 - 評估集 v2.0（20 題歸因案例），確定性基線 20/20（數字層 20/20、原因層 20/20、全域 20/20，紅隊 3/3）；測試 175/175。
 - LLM 已接線：`agent/router.py` 用 OpenAI 相容端點接 LLM（Gemini：Google AI Studio 金鑰 + `https://generativelanguage.googleapis.com/v1beta/openai/`；金鑰、端點、模型寫在 `.env` 的 `LLM_API_KEY`、`LLM_BASE_URL`、`LLM_MODEL`），沒設金鑰時走確定性路由，LLM 失敗時自動改走確定性路由。S3 程序見 [EVAL.md](docs/EVAL.md)。
 

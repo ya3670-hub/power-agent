@@ -45,7 +45,7 @@ uv sync --extra rag
 docker compose up --build
 ```
 
-預期：app 印出 Demo 題的答案與 trace 後結束；其餘四個服務（web、mcp、qdrant、mongo）都 healthy。網頁開 http://localhost:8080。
+預期：app 印出 Demo 題的答案與 trace 後結束；其餘四個服務（web、mcp、qdrant、mongo）都 healthy。網頁開 <http://localhost:8080>。
 
 ### 方式 B：本機跑（不用等整個 Docker）
 
@@ -69,10 +69,10 @@ uv run python rag/ingest.py
 uv run uvicorn app.web:app --host 127.0.0.1 --port 8080
 ```
 
-- 問答頁：http://127.0.0.1:8080（輸入框預設就是 Demo 題，按「問 Agent」）
+- 問答頁：<http://127.0.0.1:8080>（輸入框預設就是 Demo 題，按「問 Agent」）
 - 儀表板：http://127.0.0.1:8080/dashboard
 
-Docker：`docker compose up` 後開 http://localhost:8080，儀表板是 http://localhost:8080/dashboard。
+Docker：`docker compose up` 後開 <http://localhost:8080>，儀表板是 <http://localhost:8080/dashboard>。
 
 網頁 Demo 預設跑在 `GUARD_MODE=block`（見 `app/web.py` 與 `compose.yaml` 的 web 服務）：要求執行危險工具（例如匯出摘要）時直接回 422，不進迴圈、不等人工確認。網頁無人值守，等確認會卡住 server 的 worker；CLI 仍維持互動確認。
 

@@ -30,7 +30,7 @@ Python 3.11（uv 管理）、FastMCP（自建 MCP server `power-mcp`）、Qdrant
   `uv python install 3.11`（第一次才需要）→ `uv sync --extra rag`（裝套件，含 RAG 用的 CPU 版 torch + sentence-transformers）
   之後都用 `uv run python`，例如 `uv run python -m app.main "2025-09-18 備轉為什麼這麼低？"`
 - LLM 金鑰：複製 `.env.example` 成 `.env`，填 LLM_API_KEY、LLM_BASE_URL、LLM_MODEL（Gemini：Google AI Studio 金鑰 + https://generativelanguage.googleapis.com/v1beta/openai/；OpenAI：https://api.openai.com/v1）。沒設金鑰時走確定性路由；LLM 呼叫失敗時自動改走確定性路由。
-- 網頁 Demo：`uv run uvicorn app.web:app --host 127.0.0.1 --port 8080`，開 http://127.0.0.1:8080；輸入框預設就是 Demo 題「2025-09-18 備轉為什麼這麼低？」，問一個問題走完整迴圈，顯示答案、執行軌跡與驗證結果（Docker：`docker compose up` 後開 http://localhost:8080）。網頁跑在 `GUARD_MODE=block`。
+- 網頁 Demo：`uv run uvicorn app.web:app --host 127.0.0.1 --port 8080`，開 <http://127.0.0.1:8080>；輸入框預設就是 Demo 題「2025-09-18 備轉為什麼這麼低？」，問一個問題走完整迴圈，顯示答案、執行軌跡與驗證結果（Docker：`docker compose up` 後開 <http://localhost:8080>）。網頁跑在 `GUARD_MODE=block`。
 - 多語 embedding（RAG 預設模型，見 `rag/store.py`）：`uv sync --extra rag` 裝 CPU 版 torch 與 sentence-transformers（見 `pyproject.toml` 的 rag extra）；沒裝時 RAG 拋錯、改走備援語料（Qdrant 沒有內建 embedding）。Docker 與 CI 不裝。
 - RAG 建索引：先 `docker compose up -d qdrant` 把向量庫跑起來，再 `uv run python rag/ingest.py`（寫入 Qdrant server，collection `power_rag`，語料 10 篇、15 個 chunk）
 - 評估：`uv run python eval/run_eval.py --output eval/results/baseline.json`（預設輸出就是 `baseline.json`；20 題歸因評估集 v2.0，確定性基線 20/20，紅隊 3/3）
